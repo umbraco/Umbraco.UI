@@ -67,6 +67,32 @@ describe('UuiTab', () => {
     });
   });
 
+  describe('aria-selected', () => {
+    let button: HTMLElement;
+
+    beforeEach(() => {
+      button = element.shadowRoot!.querySelector('#button')!;
+    });
+
+    it('is false when the tab is not active', () => {
+      expect(button.getAttribute('aria-selected')).toBe('false');
+    });
+
+    it('is true when the tab is active', async () => {
+      element.active = true;
+      await element.updateComplete;
+      expect(button.getAttribute('aria-selected')).toBe('true');
+    });
+
+    it('is false again when the tab is no longer active', async () => {
+      element.active = true;
+      await element.updateComplete;
+      element.active = false;
+      await element.updateComplete;
+      expect(button.getAttribute('aria-selected')).toBe('false');
+    });
+  });
+
   describe('click', () => {
     let wasClicked: boolean;
 
@@ -111,6 +137,13 @@ describe('UuiTab', () => {
     it('label is rendered as an anchor tag', async () => {
       await element.updateComplete;
       expect(anchorElement.nodeName).toBe('A');
+    });
+
+    it('aria-selected on the anchor tag follows active', async () => {
+      expect(anchorElement.getAttribute('aria-selected')).toBe('false');
+      element.active = true;
+      await element.updateComplete;
+      expect(anchorElement.getAttribute('aria-selected')).toBe('true');
     });
 
     it('target is applied to anchor tag', async () => {
