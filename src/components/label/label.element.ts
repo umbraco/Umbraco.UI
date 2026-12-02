@@ -78,7 +78,7 @@ export class UUILabelElement extends LitElement {
       }
       #required {
         display: inline;
-        color: var(--uui-color-danger);
+        color: var(--uui-color-danger-standalone);
         font-weight: 900;
       }
     `,

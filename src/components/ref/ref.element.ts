@@ -83,7 +83,7 @@ export class UUIRefElement extends SelectOnlyMixin(
       }
 
       :host([error]) {
-        border: 1px solid var(--uui-color-invalid);
+        border: 1px solid var(--uui-color-invalid-standalone);
       }
 
       :host([standalone]) {
@@ -110,11 +110,11 @@ export class UUIRefElement extends SelectOnlyMixin(
         width: 100%;
         height: 100%;
         box-sizing: border-box;
-        border: 2px solid var(--uui-color-selected);
+        border: 2px solid var(--uui-color-selected-standalone);
         border-radius: calc(var(--uui-border-radius) + 2px);
         box-shadow:
-          0 0 4px 0 var(--uui-color-selected),
-          inset 0 0 2px 0 var(--uui-color-selected);
+          0 0 4px 0 var(--uui-color-selected-standalone),
+          inset 0 0 2px 0 var(--uui-color-selected-standalone);
       }
       :host([selected]) #select-border {
         opacity: 1;

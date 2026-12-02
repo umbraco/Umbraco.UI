@@ -301,7 +301,7 @@ export class UUIColorSwatchElement extends LabelMixin(
         height: calc(100% + calc(var(--uui-swatch-border-width, 1px) * 2));
         box-sizing: border-box;
         border: var(--uui-swatch-border-width, 2px) solid
-          var(--uui-color-selected);
+          var(--uui-color-selected-standalone);
         border-radius: calc(
           var(--uui-size-5) + var(--uui-swatch-border-width, 1px)
         );
