@@ -288,7 +288,7 @@ export class UUICardMediaElement extends UUICardElement {
       }
 
       :host([active]) #content::before {
-        background-color: var(--uui-color-current-standalone);
+        background-color: var(--uui-color-current);
         bottom: -1px;
       }
 
