@@ -203,7 +203,7 @@ export class UUITabElement extends ActiveMixin(LabelMixin('', LitElement)) {
       }
 
       #button:hover::before {
-        background-color: var(--uui-color-current-emphasis);
+        background-color: var(--uui-color-current-standalone);
       }
       :host([disabled]) #button::before {
         background-color: var(--uui-color-disabled-standalone);

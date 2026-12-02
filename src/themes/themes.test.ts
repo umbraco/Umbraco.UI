@@ -1,14 +1,18 @@
 import { html } from 'lit';
+import { userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-lit';
 
 import darkTheme from './dark.css?inline';
 import highContrastTheme from './high-contrast.css?inline';
 
 import type { UUIInputElement } from '../components/input/input.element.js';
+import '../components/button/button.js';
+import '../components/card-media/card-media.js';
 import '../components/input/input.js';
 import '../components/label/label.js';
 import '../components/progress-bar/progress-bar.js';
 import '../components/radio/radio.js';
+import '../components/range-slider/range-slider.js';
 import '../components/tabs/tabs.js';
 
 const COLORS = [
@@ -49,6 +53,22 @@ function contrastOf(first: string, second: string): number {
     relativeLuminance(second),
   ].sort((a, b) => b - a);
   return (light + 0.05) / (dark + 0.05);
+}
+
+function resolveColor(value: string): string {
+  const probe = document.createElement('span');
+  probe.style.color = value;
+  document.body.append(probe);
+  const color = getComputedStyle(probe).color;
+  probe.remove();
+  return color;
+}
+
+async function hover(element: Element) {
+  await userEvent.hover(element);
+  for (const animation of element.getAnimations({ subtree: true })) {
+    animation.finish();
+  }
 }
 
 function contrast(foreground: string, background: string): number {
@@ -177,5 +197,73 @@ describe('components drawing on the surface in the dark theme', () => {
     expect(
       contrastOf(getComputedStyle(bar).backgroundColor, surface()),
     ).toBeGreaterThanOrEqual(3);
+  });
+
+  it('keeps the active tab indicator at 3:1 or more while hovered', async () => {
+    const tab = await renderOnSurface(
+      html`<uui-tab label="Tab" active></uui-tab>`,
+      'uui-tab',
+    );
+    const button = tab.shadowRoot!.querySelector('#button')!;
+    await hover(button);
+    expect(
+      contrastOf(
+        getComputedStyle(button, '::before').backgroundColor,
+        surface(),
+      ),
+    ).toBeGreaterThanOrEqual(3);
+  });
+
+  it.each([false, true])(
+    'keeps the range slider hover colour at 3:1 or more (error: %s)',
+    async error => {
+      const slider = await renderOnSurface(
+        html`<uui-range-slider
+          label="Range"
+          ?error=${error}></uui-range-slider>`,
+        'uui-range-slider',
+      );
+      const hover = resolveColor(
+        getComputedStyle(slider).getPropertyValue('--color-hover'),
+      );
+      expect(contrastOf(hover, surface())).toBeGreaterThanOrEqual(3);
+    },
+  );
+
+  it.each(['secondary', 'outline', 'placeholder'])(
+    'keeps hovered text of a default %s button at 4.5:1 or more',
+    async look => {
+      const button = await renderOnSurface(
+        html`<uui-button look=${look} label="Button"></uui-button>`,
+        'uui-button',
+      );
+      const inner = button.shadowRoot!.querySelector<HTMLElement>('#button')!;
+      await hover(inner);
+      const style = getComputedStyle(inner);
+      const background =
+        style.backgroundColor === 'rgba(0, 0, 0, 0)'
+          ? surface()
+          : style.backgroundColor;
+      expect(contrastOf(style.color, background)).toBeGreaterThanOrEqual(4.5);
+    },
+  );
+});
+
+describe('components with a fill in the dark theme', () => {
+  useTheme(darkTheme);
+
+  it('keeps the name of an active media card at 4.5:1 or more on its background', async () => {
+    const card = render(
+      html`<uui-card-media name="Card" active></uui-card-media>`,
+    ).container.querySelector('uui-card-media')!;
+    await card.updateComplete;
+    const name = card.shadowRoot!.querySelector('#name')!;
+    const content = card.shadowRoot!.querySelector('#content')!;
+    expect(
+      contrastOf(
+        getComputedStyle(name).color,
+        getComputedStyle(content, '::before').backgroundColor,
+      ),
+    ).toBeGreaterThanOrEqual(4.5);
   });
 });
