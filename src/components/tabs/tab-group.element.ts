@@ -393,7 +393,7 @@ export class UUITabGroupElement extends LitElement {
         position: absolute;
         bottom: 0;
         width: 100%;
-        background-color: var(--uui-color-current);
+        background-color: var(--uui-color-current-standalone);
         height: 0px;
         border-radius: var(--uui-border-radius) var(--uui-border-radius) 0 0;
         opacity: 0;

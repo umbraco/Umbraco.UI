@@ -142,7 +142,7 @@ export class UUITabElement extends ActiveMixin(LabelMixin('', LitElement)) {
       }
 
       :host(:not([disabled])) #button:hover {
-        color: var(--uui-tab-text-hover, var(--uui-color-default-emphasis));
+        color: var(--uui-tab-text-hover, var(--uui-color-default-standalone));
       }
 
       :host(:not([disabled])) #button:active {
@@ -163,7 +163,7 @@ export class UUITabElement extends ActiveMixin(LabelMixin('', LitElement)) {
       #button::before {
         content: '';
         position: absolute;
-        background-color: var(--uui-color-current);
+        background-color: var(--uui-color-current-standalone);
         opacity: 0;
       }
       :host([active]) #button::before {

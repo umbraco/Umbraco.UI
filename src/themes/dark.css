@@ -3,15 +3,15 @@
 
 :root {
   /* ----- STATES -----  */
-  --uui-color-selected: #5c9afb;
-  --uui-color-selected-emphasis: #70a8fe;
+  --uui-color-selected: #2b67c3;
+  --uui-color-selected-emphasis: #1e5bb6;
   --uui-color-selected-standalone: #72a9fe;
-  --uui-color-selected-contrast: #21262e;
+  --uui-color-selected-contrast: #eeeeef;
 
-  --uui-color-current: #5c9afb;
-  --uui-color-current-emphasis: #70a8fe;
+  --uui-color-current: #2b67c3;
+  --uui-color-current-emphasis: #1e5bb6;
   --uui-color-current-standalone: #72a9fe;
-  --uui-color-current-contrast: #21262e;
+  --uui-color-current-contrast: #eeeeef;
 
   /* ----- UNIVERSAL -----  */
   --uui-color-header-surface: #21262e;
@@ -48,30 +48,30 @@
   --uui-color-divider-emphasis: #545d68;
 
   /* ----- COLORS -----  */
-  --uui-color-default: #5c9afb;
-  --uui-color-default-emphasis: #70a8fe;
+  --uui-color-default: #2b67c3;
+  --uui-color-default-emphasis: #1e5bb6;
   --uui-color-default-standalone: #eeeeef;
-  --uui-color-default-contrast: #21262e;
+  --uui-color-default-contrast: #eeeeef;
 
-  --uui-color-warning: #c59132;
-  --uui-color-warning-emphasis: #c59132;
+  --uui-color-warning: #8c6101;
+  --uui-color-warning-emphasis: #8c6101;
   --uui-color-warning-standalone: #d49f42;
-  --uui-color-warning-contrast: #21262e;
+  --uui-color-warning-contrast: #eeeeef;
 
-  --uui-color-danger: #fd6b62;
-  --uui-color-danger-emphasis: #fd6b62;
+  --uui-color-danger: #c23331;
+  --uui-color-danger-emphasis: #c23331;
   --uui-color-danger-standalone: #fe8479;
-  --uui-color-danger-contrast: #21262e;
+  --uui-color-danger-contrast: #eeeeef;
 
-  --uui-color-invalid: #fd6b62;
-  --uui-color-invalid-emphasis: #fd6b62;
+  --uui-color-invalid: #c23331;
+  --uui-color-invalid-emphasis: #c23331;
   --uui-color-invalid-standalone: #fe8479;
-  --uui-color-invalid-contrast: #21262e;
+  --uui-color-invalid-contrast: #eeeeef;
 
-  --uui-color-positive: #61aa64;
-  --uui-color-positive-emphasis: #61aa64;
+  --uui-color-positive: #2e7733;
+  --uui-color-positive-emphasis: #2e7733;
   --uui-color-positive-standalone: #6eb870;
-  --uui-color-positive-contrast: #21262e;
+  --uui-color-positive-contrast: #eeeeef;
 
   --uui-color-scheme: dark;
 }

@@ -481,7 +481,7 @@ export class UUIInputElement extends UUIFormControlWithBasicsMixin(
       :host(:not([pristine]):invalid),
       /* polyfill support */
       :host(:not([pristine])[internals-invalid]) {
-        border-color: var(--uui-color-invalid);
+        border-color: var(--uui-color-invalid-standalone);
       }
 
       input {

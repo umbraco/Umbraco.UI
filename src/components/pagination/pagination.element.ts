@@ -382,8 +382,8 @@ export class UUIPaginationElement extends LitElement {
       .active {
         pointer-events: none;
         --uui-button-font-weight: 700;
-        --uui-button-contrast: var(--uui-color-selected);
-        --uui-button-border-color: var(--uui-color-selected);
+        --uui-button-contrast: var(--uui-color-selected-standalone);
+        --uui-button-border-color: var(--uui-color-selected-standalone);
         --uui-button-border-width: 2px;
       }
     `,
