@@ -185,7 +185,7 @@ export class UUIPaginationElement extends LitElement {
   private _current = 1;
 
   /**
-   * Define the current active page.
+   * Define the current active page. It is kept as set, not limited to `total`, so `current` and `total` can be set in any order.
    * @type {number}
    * @attr
    */
@@ -195,7 +195,7 @@ export class UUIPaginationElement extends LitElement {
   }
   set current(newValue: number) {
     const oldValue = this._current;
-    this._current = limit(newValue, 1, this.total);
+    this._current = newValue;
     this._visiblePages = this._generateVisiblePages(this._current);
     this.requestUpdate('current', oldValue);
   }
@@ -205,8 +205,7 @@ export class UUIPaginationElement extends LitElement {
    * @memberof UUIPaginationElement
    */
   goToNextPage() {
-    this.current++;
-    this.dispatchEvent(new UUIPaginationEvent(UUIPaginationEvent.CHANGE));
+    this.goToPage(this.current + 1);
   }
 
   /**
@@ -214,8 +213,7 @@ export class UUIPaginationElement extends LitElement {
    * @memberof UUIPaginationElement
    */
   goToPreviousPage() {
-    this.current--;
-    this.dispatchEvent(new UUIPaginationEvent(UUIPaginationEvent.CHANGE));
+    this.goToPage(this.current - 1);
   }
 
   /**
@@ -224,7 +222,7 @@ export class UUIPaginationElement extends LitElement {
    * @memberof UUIPaginationElement
    */
   goToPage(page: number) {
-    this.current = page;
+    this.current = limit(page, 1, this.total);
     this.dispatchEvent(new UUIPaginationEvent(UUIPaginationEvent.CHANGE));
   }
 
