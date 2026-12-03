@@ -37,6 +37,14 @@ export class UUIButtonGroupElement extends LitElement {
         --uui-button-border-radius: 0 var(--uui-border-radius-3)
           var(--uui-border-radius-3) 0;
       }
+      :host(:dir(rtl)) ::slotted(*:first-child:not(:last-child)) {
+        --uui-button-border-radius: 0 var(--uui-border-radius-3)
+          var(--uui-border-radius-3) 0;
+      }
+      :host(:dir(rtl)) ::slotted(*:last-child:not(:first-child)) {
+        --uui-button-border-radius: var(--uui-border-radius-3) 0 0
+          var(--uui-border-radius-3);
+      }
       ::slotted(*:first-child:last-child) {
         --uui-button-border-radius: var(--uui-border-radius-3);
       }

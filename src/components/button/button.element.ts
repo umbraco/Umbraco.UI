@@ -275,7 +275,9 @@ export class UUIButtonElement extends UUIFormControlWithBasicsMixin(
       :host {
         position: relative;
         display: inline-flex;
-        margin-left: calc(var(--uui-button-merge-border-left, 0) * -1px);
+        margin-inline-start: calc(
+          var(--uui-button-merge-border-left, 0) * -1px
+        );
         --uui-button-padding-left-factor: 3;
         --uui-button-padding-right-factor: 3;
         --uui-button-padding-top-factor: 1;
