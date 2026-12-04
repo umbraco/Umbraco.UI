@@ -94,9 +94,10 @@ describe('UuiButtonGroup text direction', () => {
     it(`overlaps the borders of adjacent outline buttons in ${dir}`, async () => {
       const [left, right] = await renderGroup(dir, 'outline');
 
+      // Firefox lays out on a sub-pixel grid, so the overlap can be off by a fraction.
       expect(
         left.getBoundingClientRect().right - right.getBoundingClientRect().left,
-      ).toBe(1);
+      ).toBeCloseTo(1, 2);
     });
   }
 });
