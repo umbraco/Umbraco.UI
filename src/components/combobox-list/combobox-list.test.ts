@@ -109,3 +109,37 @@ describe('UUIComboboxListElement', () => {
     });
   });
 });
+
+describe('UUIComboboxListOption text direction', () => {
+  const insets = async (dir: string) => {
+    const option = render(
+      html`<div
+        dir=${dir}
+        style="--uui-size-2: 6px; --uui-size-3: 9px; width:200px">
+        <uui-combobox-list .multiple=${true}>
+          <uui-combobox-list-option value="a">Alpha</uui-combobox-list-option>
+        </uui-combobox-list>
+      </div>`,
+    ).container.querySelector('uui-combobox-list-option')!;
+    await expect
+      .poll(() => option.shadowRoot!.querySelector('#checkbox'))
+      .toBeTruthy();
+    const host = option.getBoundingClientRect();
+    const checkbox = option
+      .shadowRoot!.querySelector('#checkbox')!
+      .getBoundingClientRect();
+    const style = getComputedStyle(
+      option.shadowRoot!.querySelector('#checkbox')!,
+    );
+    return dir === 'rtl'
+      ? { inset: host.right - checkbox.right, gap: style.marginLeft }
+      : { inset: checkbox.left - host.left, gap: style.marginRight };
+  };
+
+  it('places the checkbox at the inline start, spaced from the label', async () => {
+    const ltr = await insets('ltr');
+    const rtl = await insets('rtl');
+    expect(rtl.inset).toBeCloseTo(ltr.inset, 1);
+    expect(rtl.gap).toBe(ltr.gap);
+  });
+});
