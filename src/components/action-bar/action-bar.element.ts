@@ -50,6 +50,33 @@ export class UUIActionBarElement extends UUIButtonGroupElement {
         --uui-button-padding-left-factor: 1.5;
         --uui-button-padding-right-factor: 1.5;
       }
+
+      :host(:dir(rtl)) ::slotted(*:first-child:not(:last-child)) {
+        --uui-button-border-radius: 0 50px 50px 0;
+        --uui-button-padding-left-factor: 0.5;
+        --uui-button-padding-right-factor: 2;
+      }
+      :host(:dir(rtl)) ::slotted(*:last-child:not(:first-child)) {
+        --uui-button-border-radius: 50px 0 0 50px;
+        --uui-button-padding-left-factor: 2;
+        --uui-button-padding-right-factor: 0.5;
+      }
+      :host(:dir(rtl))
+        ::slotted(uui-button[look='outline']:first-child:not(:last-child)),
+      :host(:dir(rtl))
+        ::slotted(uui-button[look='placeholder']:first-child:not(:last-child)) {
+        --uui-button-border-radius: 0 50px 50px 0;
+        --uui-button-padding-left-factor: 1;
+        --uui-button-padding-right-factor: 1.5;
+      }
+      :host(:dir(rtl))
+        ::slotted(uui-button[look='outline']:last-child:not(:first-child)),
+      :host(:dir(rtl))
+        ::slotted(uui-button[look='placeholder']:last-child:not(:first-child)) {
+        --uui-button-border-radius: 50px 0 0 50px;
+        --uui-button-padding-left-factor: 1.5;
+        --uui-button-padding-right-factor: 1;
+      }
     `,
   ];
 }
