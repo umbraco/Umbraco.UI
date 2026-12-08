@@ -190,10 +190,11 @@ export class UUITabElement extends ActiveMixin(LabelMixin('', LitElement)) {
       :host([orientation='vertical']) #button::before {
         top: auto;
         bottom: auto;
-        border-radius: 0 var(--uui-border-radius) var(--uui-border-radius) 0;
+        border-start-end-radius: var(--uui-border-radius);
+        border-end-end-radius: var(--uui-border-radius);
         height: calc(100% - 12px);
         width: 0px;
-        left: 0;
+        inset-inline-start: 0;
         transition:
           opacity linear 120ms,
           width ease-in-out 120ms;
@@ -222,7 +223,7 @@ export class UUITabElement extends ActiveMixin(LabelMixin('', LitElement)) {
       }
 
       :host([orientation='vertical']) slot.label {
-        text-align: left;
+        text-align: start;
       }
     `,
   ];

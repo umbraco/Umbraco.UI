@@ -357,7 +357,7 @@ export class UUITabGroupElement extends LitElement {
       }
 
       ::slotted(*:not(:last-of-type)) {
-        border-right: 1px solid var(--uui-tab-divider, none);
+        border-inline-end: 1px solid var(--uui-tab-divider, none);
       }
 
       .hidden-tab {

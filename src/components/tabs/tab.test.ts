@@ -94,9 +94,11 @@ describe('UuiTab', () => {
     let element: UUITabElement;
 
     beforeEach(async () => {
-      element = render(html`<uui-tab
+      element = render(
+        html`<uui-tab
           label="menuitem"
-          href="https://www.umbraco.com"></uui-tab>`).container.querySelector('uui-tab')!;
+          href="https://www.umbraco.com"></uui-tab>`,
+      ).container.querySelector('uui-tab')!;
 
       await element.updateComplete;
       anchorElement = element.shadowRoot!.querySelector(
@@ -122,9 +124,7 @@ describe('UuiTab', () => {
       element.target = '_blank';
       await element.updateComplete;
       expect(anchorElement.getAttribute('target')).toBe('_blank');
-      expect(anchorElement.getAttribute('rel')).toBe(
-        'noopener noreferrer',
-      );
+      expect(anchorElement.getAttribute('rel')).toBe('noopener noreferrer');
     });
 
     it('when rel is applied to anchor tag.', async () => {
@@ -140,5 +140,37 @@ describe('UuiTab', () => {
       expect(anchorElement.getAttribute('target')).toBe('_blank');
       expect(anchorElement.getAttribute('rel')).toBe('noopener');
     });
+  });
+});
+
+describe('UUITab text direction', () => {
+  const indicator = async (dir: string) => {
+    const tab = render(
+      html`<div dir=${dir} style="--uui-border-radius: 9px; width:200px">
+        <uui-tab label="Tab" orientation="vertical" active>Tab</uui-tab>
+      </div>`,
+    ).container.querySelector('uui-tab')!;
+    await tab.updateComplete;
+    const style = getComputedStyle(
+      tab.shadowRoot!.querySelector('#button')!,
+      '::before',
+    );
+    return dir === 'rtl'
+      ? {
+          inset: style.right,
+          outerRadius: style.borderTopRightRadius,
+          innerRadius: style.borderTopLeftRadius,
+        }
+      : {
+          inset: style.left,
+          outerRadius: style.borderTopLeftRadius,
+          innerRadius: style.borderTopRightRadius,
+        };
+  };
+
+  it('puts the vertical indicator at the inline start, rounded on its inner side', async () => {
+    const ltr = await indicator('ltr');
+    expect(ltr.inset).toBe('0px');
+    expect(await indicator('rtl')).toEqual(ltr);
   });
 });
