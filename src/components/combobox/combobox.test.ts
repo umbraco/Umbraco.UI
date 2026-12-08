@@ -193,3 +193,26 @@ describe('UUIComboboxElement', () => {
     });
   });
 });
+
+describe('UUICombobox text direction', () => {
+  const symbolPadding = async (dir: string) => {
+    const combobox = render(
+      html`<div dir=${dir} style="--uui-size-space-3: 9px">
+        <uui-combobox></uui-combobox>
+      </div>`,
+    ).container.querySelector('uui-combobox')!;
+    await combobox.updateComplete;
+    const style = getComputedStyle(
+      combobox.shadowRoot!.querySelector('#expand-symbol-wrapper')!,
+    );
+    return dir === 'rtl'
+      ? { start: style.paddingRight, end: style.paddingLeft }
+      : { start: style.paddingLeft, end: style.paddingRight };
+  };
+
+  it('pads the expand symbol on its inline end', async () => {
+    const ltr = await symbolPadding('ltr');
+    expect(ltr.end).not.toBe('0px');
+    expect(await symbolPadding('rtl')).toEqual(ltr);
+  });
+});
