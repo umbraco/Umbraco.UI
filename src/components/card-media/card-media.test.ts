@@ -167,3 +167,47 @@ describe('UUICardMediaElement', () => {
     });
   });
 });
+
+describe('UUICardMedia text direction', () => {
+  const insets = async (dir: string) => {
+    const card = render(
+      html`<div
+        dir=${dir}
+        style="--uui-size-4: 12px; --uui-size-5: 15px; --uui-size-6: 18px; --uui-size-space-3: 9px; --uui-size-space-4: 12px; width:300px">
+        <uui-card-media name="Name" selectable>
+          <span
+            slot="tag"
+            style="display:inline-block;width:40px;height:20px"></span>
+          <span
+            slot="actions"
+            style="display:inline-block;width:40px;height:20px"></span>
+        </uui-card-media>
+      </div>`,
+    ).container.querySelector('uui-card-media')!;
+    await card.updateComplete;
+    const host = card.getBoundingClientRect();
+    const fromEnd = (slot: string) => {
+      const rect = card
+        .querySelector(`[slot="${slot}"]`)!
+        .getBoundingClientRect();
+      return dir === 'rtl' ? rect.left - host.left : host.right - rect.right;
+    };
+    const checkbox = card
+      .shadowRoot!.querySelector('#select-checkbox')!
+      .getBoundingClientRect();
+    return {
+      tag: fromEnd('tag'),
+      actions: fromEnd('actions'),
+      checkbox:
+        dir === 'rtl' ? host.right - checkbox.right : checkbox.left - host.left,
+    };
+  };
+
+  it('places the tag and actions at the inline end and the checkbox at the inline start', async () => {
+    const ltr = await insets('ltr');
+    const rtl = await insets('rtl');
+    expect(rtl.tag).toBeCloseTo(ltr.tag, 1);
+    expect(rtl.actions).toBeCloseTo(ltr.actions, 1);
+    expect(rtl.checkbox).toBeCloseTo(ltr.checkbox, 1);
+  });
+});

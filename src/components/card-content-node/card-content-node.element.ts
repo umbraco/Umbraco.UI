@@ -140,17 +140,17 @@ export class UUICardContentNodeElement extends UUICardElement {
       slot[name='tag'] {
         position: absolute;
         bottom: var(--uui-size-4);
-        right: var(--uui-size-4);
+        inset-inline-end: var(--uui-size-4);
         display: flex;
-        justify-content: right;
+        justify-content: flex-end;
       }
 
       slot[name='actions'] {
         position: absolute;
         top: var(--uui-size-space-3);
-        right: var(--uui-size-space-3);
+        inset-inline-end: var(--uui-size-space-3);
         display: flex;
-        justify-content: right;
+        justify-content: flex-end;
 
         opacity: 0;
         transition: opacity 120ms;
@@ -207,7 +207,7 @@ export class UUICardContentNodeElement extends UUICardElement {
 
       #icon {
         font-size: 1.2em;
-        margin-right: var(--uui-size-2);
+        margin-inline-end: var(--uui-size-2);
         transition: opacity 120ms;
       }
 
@@ -242,12 +242,12 @@ export class UUICardContentNodeElement extends UUICardElement {
 
       #select-checkbox {
         top: var(--uui-size-5);
-        left: var(--uui-size-6);
+        inset-inline-start: var(--uui-size-6);
       }
 
       #has-children {
         position: absolute;
-        left: calc((var(--uui-size-4) * -1) - 1px);
+        inset-inline-start: calc((var(--uui-size-4) * -1) - 1px);
       }
     `,
   ];
