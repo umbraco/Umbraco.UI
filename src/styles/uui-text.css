@@ -178,14 +178,14 @@
 .uui-ul,
 .uui-text ul {
   list-style-type: square;
-  padding-left: var(--uui-size-layout-1);
+  padding-inline-start: var(--uui-size-layout-1);
   margin-top: var(--uui-size-layout-1);
   margin-bottom: var(--uui-size-layout-1);
 }
 
 .uui-ol,
 .uui-text ol {
-  padding-left: var(--uui-size-layout-1);
+  padding-inline-start: var(--uui-size-layout-1);
   margin-top: var(--uui-size-layout-1);
   margin-bottom: var(--uui-size-layout-1);
 }
