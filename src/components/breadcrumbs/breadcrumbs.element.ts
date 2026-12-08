@@ -78,7 +78,7 @@ export class UUIBreadcrumbsElement extends LitElement {
 
       [slot='trigger-content'] .separator {
         color: var(--uui-color-border); /* Matches breadcrumb separator */
-        margin-left: var(--uui-size-2);
+        margin-inline-start: var(--uui-size-2);
       }
     `,
   ];
