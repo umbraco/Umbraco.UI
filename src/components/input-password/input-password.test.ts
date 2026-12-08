@@ -42,3 +42,24 @@ describe('UUIInputPasswordElement', () => {
     await expect(element.type).toBe('text');
   });
 });
+
+describe('UUIInputPassword text direction', () => {
+  const eyeMargins = async (dir: string) => {
+    const input = render(
+      html`<div dir=${dir}>
+        <uui-input-password label="Password"></uui-input-password>
+      </div>`,
+    ).container.querySelector('uui-input-password')!;
+    await input.updateComplete;
+    const style = getComputedStyle(input.shadowRoot!.querySelector('#eye')!);
+    return dir === 'rtl'
+      ? { start: style.marginRight, end: style.marginLeft }
+      : { start: style.marginLeft, end: style.marginRight };
+  };
+
+  it('pulls the show-password button towards the text on its inline start', async () => {
+    const ltr = await eyeMargins('ltr');
+    expect(ltr.start).not.toBe('0px');
+    expect(await eyeMargins('rtl')).toEqual(ltr);
+  });
+});
