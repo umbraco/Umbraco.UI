@@ -12,7 +12,9 @@ describe('UUIFilePreviewElement', () => {
   let element: UUIFilePreviewElement;
 
   beforeEach(async () => {
-    element = render(html` <uui-file-preview></uui-file-preview> `).container.querySelector('uui-file-preview')!;
+    element = render(html`
+      <uui-file-preview></uui-file-preview>
+    `).container.querySelector('uui-file-preview')!;
 
     await element.updateComplete;
   });
@@ -44,5 +46,31 @@ describe('UUIFilePreviewElement', () => {
       const text = nameEl?.textContent?.replace(/\s+/g, '') ?? '';
       expect(text).toContain('document');
     });
+  });
+});
+
+describe('UUIFilePreview text direction', () => {
+  const actionsInset = async (dir: string) => {
+    const preview = render(
+      html`<div dir=${dir} style="width:200px">
+        <uui-file-preview>
+          <span
+            slot="actions"
+            style="display:inline-block;width:32px;height:32px"></span>
+        </uui-file-preview>
+      </div>`,
+    ).container.querySelector('uui-file-preview')!;
+    await preview.updateComplete;
+    const host = preview.getBoundingClientRect();
+    const actions = preview
+      .querySelector('[slot="actions"]')!
+      .getBoundingClientRect();
+    return dir === 'rtl'
+      ? actions.left - host.left
+      : host.right - actions.right;
+  };
+
+  it('places the actions at the inline end', async () => {
+    expect(await actionsInset('rtl')).toBeCloseTo(await actionsInset('ltr'), 1);
   });
 });
