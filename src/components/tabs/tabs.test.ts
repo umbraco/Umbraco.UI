@@ -118,3 +118,101 @@ describe('UuiTab', () => {
     expect(await axeRun(tabs[0])).toHaveNoViolations();
   });
 });
+
+describe('UuiTabGroup with active set from code', () => {
+  let group: UUITabGroupElement;
+  let tabs: UUITabElement[];
+
+  const copies = () =>
+    Array.from(
+      group.shadowRoot!.querySelectorAll<UUITabElement>(
+        '#hidden-tabs-container uui-tab',
+      ),
+    );
+  const lastCopy = () => copies().at(-1)!;
+  const moreButtonHighlighted = () =>
+    group
+      .shadowRoot!.querySelector('#more-button')!
+      .classList.contains('active-inside');
+  const ariaSelected = (tab: UUITabElement) =>
+    tab.shadowRoot!.querySelector('#button')!.getAttribute('aria-selected');
+
+  let rerender: (template: unknown) => void;
+
+  const template = (activeIndex: number) => html`
+    <div style="width: 400px">
+      <uui-tab-group>
+        ${Array.from(
+          { length: 10 },
+          (_, i) =>
+            html`<uui-tab label="Tab${i + 1}" ?active=${i === activeIndex}
+              >Tab number ${i + 1}</uui-tab
+            >`,
+        )}
+      </uui-tab-group>
+    </div>
+  `;
+
+  beforeEach(async () => {
+    const result = render(template(0));
+    rerender = result.rerender;
+    group = result.container.querySelector('uui-tab-group')!;
+    tabs = Array.from(group.querySelectorAll('uui-tab'));
+    await vi.waitFor(() => expect(lastCopy()?.label).toBe('Tab10'));
+    // Let the first layout settle, so a late re-clone cannot hide the bug
+    await new Promise(r =>
+      requestAnimationFrame(() => requestAnimationFrame(r)),
+    );
+  });
+
+  it('highlights the copy and the More button when a collapsed tab is made active', async () => {
+    expect(moreButtonHighlighted()).toBe(false);
+
+    tabs[0].active = false;
+    tabs[9].active = true;
+
+    await vi.waitFor(() => {
+      expect(lastCopy().active).toBe(true);
+      expect(ariaSelected(lastCopy())).toBe('true');
+      expect(moreButtonHighlighted()).toBe(true);
+    });
+  });
+
+  it('clears the copy and the More button when active moves to a visible tab', async () => {
+    lastCopy().click();
+    await vi.waitFor(() => {
+      expect(tabs[9].active).toBe(true);
+      expect(lastCopy().active).toBe(true);
+      expect(moreButtonHighlighted()).toBe(true);
+    });
+
+    tabs[9].active = false;
+    tabs[0].active = true;
+
+    await vi.waitFor(() => {
+      expect(lastCopy().active).toBe(false);
+      expect(ariaSelected(lastCopy())).toBe('false');
+      expect(moreButtonHighlighted()).toBe(false);
+    });
+  });
+
+  it('follows an active binding in a template', async () => {
+    rerender(template(9));
+
+    await vi.waitFor(() => {
+      expect(tabs[9].active).toBe(true);
+      expect(lastCopy().active).toBe(true);
+      expect(ariaSelected(lastCopy())).toBe('true');
+      expect(moreButtonHighlighted()).toBe(true);
+    });
+
+    rerender(template(0));
+
+    await vi.waitFor(() => {
+      expect(tabs[0].active).toBe(true);
+      expect(lastCopy().active).toBe(false);
+      expect(ariaSelected(lastCopy())).toBe('false');
+      expect(moreButtonHighlighted()).toBe(false);
+    });
+  });
+});
