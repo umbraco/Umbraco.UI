@@ -27,6 +27,7 @@ export default defineMain({
     '@storybook/addon-links',
     '@storybook/addon-a11y',
     '@chromatic-com/storybook',
+    'storybook-addon-rtl',
     fileURLToPath(
       import.meta.resolve('../storyhelpers/storybook-readme/index.ts'),
     ),
