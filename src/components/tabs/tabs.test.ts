@@ -65,6 +65,44 @@ describe('UuiTab', () => {
     expect(tabs[2].active).toBe(true);
   });
 
+  describe('aria-selected', () => {
+    const selectedLabels = (tabElements: Iterable<UUITabElement>) =>
+      Array.from(tabElements)
+        .filter(
+          tab =>
+            tab
+              .shadowRoot!.querySelector('#button')!
+              .getAttribute('aria-selected') === 'true',
+        )
+        .map(tab => tab.label);
+
+    it('is true on the active tab only, and follows a click', async () => {
+      expect(selectedLabels(tabs)).toEqual(['Media']);
+
+      tabs[1].click();
+      await Promise.all(tabs.map(tab => tab.updateComplete));
+      expect(selectedLabels(tabs)).toEqual(['Packages']);
+    });
+
+    it('follows a click on a tab in the dropdown', async () => {
+      const dropdown = element.shadowRoot!.querySelector(
+        '#hidden-tabs-container',
+      )!;
+      const dropdownTabs = () =>
+        dropdown.querySelectorAll<UUITabElement>('uui-tab');
+
+      await vi.waitFor(() => expect(dropdownTabs().length).toBeGreaterThan(1));
+      const copy = Array.from(dropdownTabs()).at(-1)!;
+      expect(copy.label).toBe('Content15');
+
+      copy.click();
+      await vi.waitFor(() =>
+        expect(selectedLabels(dropdownTabs())).toEqual(['Content15']),
+      );
+      expect(selectedLabels(tabs)).toEqual(['Content15']);
+    });
+  });
+
   it('it emits a click event', async () => {
     const listener = oneEvent(element, 'click');
     tabs[0].click();

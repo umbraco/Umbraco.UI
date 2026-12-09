@@ -86,7 +86,8 @@ export class UUITabElement extends ActiveMixin(LabelMixin('', LitElement)) {
           href=${ifDefined(this.disabled ? undefined : this.href)}
           target=${ifDefined(this.target || undefined)}
           rel=${ifDefined(rel)}
-          role="tab">
+          role="tab"
+          aria-selected=${this.active ? 'true' : 'false'}>
           <slot name="icon"></slot>
           ${this.renderLabel()}
           <slot name="extra"></slot>
@@ -94,7 +95,12 @@ export class UUITabElement extends ActiveMixin(LabelMixin('', LitElement)) {
       `;
     }
     return html`
-      <button type="button" id="button" ?disabled=${this.disabled} role="tab">
+      <button
+        type="button"
+        id="button"
+        ?disabled=${this.disabled}
+        role="tab"
+        aria-selected=${this.active ? 'true' : 'false'}>
         <slot name="icon"></slot>
         ${this.renderLabel()}
         <slot name="extra"></slot>
