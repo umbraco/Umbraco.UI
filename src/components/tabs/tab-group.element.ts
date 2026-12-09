@@ -60,6 +60,10 @@ export class UUITabGroupElement extends LitElement {
   readonly #resizeObserver = new ResizeObserver(this.#onResize.bind(this));
   readonly #tabResizeObservers: ResizeObserver[] = [];
 
+  readonly #activeObserver = new MutationObserver(
+    this.#onActiveChanged.bind(this),
+  );
+
   #breakPointCalculationInProgress = false;
 
   connectedCallback() {
@@ -97,7 +101,27 @@ export class UUITabGroupElement extends LitElement {
       this.#tabResizeObservers.forEach(observer => observer.disconnect());
     });
     this.#tabResizeObservers.length = 0;
+    this.#activeObserver.disconnect();
     this.#visibilityBreakpoints.length = 0;
+  }
+
+  #onActiveChanged(mutations: MutationRecord[]) {
+    // Keep the dropdown copies in step when `active` is set from code
+    mutations.forEach(({ target }) => {
+      const copy = this.#hiddenTabElementsMap.get(target as UUITabElement);
+      if (copy && this.#isElementTabLike(target)) {
+        (copy as UUITabElement).active = target.active;
+      }
+    });
+
+    this.#updateMoreButtonActive();
+  }
+
+  #updateMoreButtonActive() {
+    const hasActiveHidden = this.#hiddenTabElements.some(
+      copy => this.#hiddenTabElementsMap.get(copy)?.active,
+    );
+    this._moreButtonElement.classList.toggle('active-inside', hasActiveHidden);
   }
 
   #onSlotChange() {
@@ -112,6 +136,7 @@ export class UUITabGroupElement extends LitElement {
       );
       observer.observe(el);
       this.#tabResizeObservers.push(observer);
+      this.#activeObserver.observe(el, { attributeFilter: ['active'] });
     });
   }
 
@@ -158,16 +183,7 @@ export class UUITabGroupElement extends LitElement {
         }
       });
 
-      // Check if there are any active tabs in the dropdown
-      const hasActiveHidden = this.#hiddenTabElements.some(
-        el => el.active && el !== linkedElement,
-      );
-
-      if (hasActiveHidden) {
-        this._moreButtonElement.classList.add('active-inside');
-      } else {
-        this._moreButtonElement.classList.remove('active-inside');
-      }
+      this.#updateMoreButtonActive();
     }
   };
 
@@ -223,8 +239,6 @@ export class UUITabGroupElement extends LitElement {
     this.#hiddenTabElements = [];
     this.#hiddenTabElementsMap.clear();
 
-    let hasActiveTabInDropdown = false;
-
     const len = this.#visibilityBreakpoints.length;
     for (let i = 0; i < len; i++) {
       const breakpoint = this.#visibilityBreakpoints[i];
@@ -253,9 +267,6 @@ export class UUITabGroupElement extends LitElement {
         this.#hiddenTabElements.push(proxyTab);
 
         tab.style.display = 'none';
-        if (tab.active) {
-          hasActiveTabInDropdown = true;
-        }
       }
     }
 
@@ -269,11 +280,7 @@ export class UUITabGroupElement extends LitElement {
       this._moreButtonElement.style.display = '';
     }
 
-    if (hasActiveTabInDropdown) {
-      this._moreButtonElement.classList.add('active-inside');
-    } else {
-      this._moreButtonElement.classList.remove('active-inside');
-    }
+    this.#updateMoreButtonActive();
 
     this.requestUpdate();
   }
