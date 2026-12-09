@@ -486,9 +486,14 @@ export class UUIRangeSliderElement extends UUIFormControlWithBasicsMixin(
     this._highValuePercentEnd = clamp(rightPercent, 0, 100);
   }
 
+  #isRtl() {
+    return getComputedStyle(this).direction === 'rtl';
+  }
+
   private _getClickedValue(pageX: number) {
-    const outerTrackMargin = this._outerTrack.getBoundingClientRect().left;
-    const mouseXPosition = pageX - outerTrackMargin - TRACK_PADDING;
+    const { left, right } = this._outerTrack.getBoundingClientRect();
+    const mouseXPosition =
+      (this.#isRtl() ? right - pageX : pageX - left) - TRACK_PADDING;
     const clickPercent =
       mouseXPosition / (this._trackWidth - TRACK_PADDING * 2);
 
@@ -599,7 +604,7 @@ export class UUIRangeSliderElement extends UUIFormControlWithBasicsMixin(
   private _dragBothValuesByMousePos(pageX: number) {
     const trackWidth = this._outerTrack.offsetWidth;
 
-    const drag = pageX - this.startPoint.mouse;
+    const drag = (pageX - this.startPoint.mouse) * (this.#isRtl() ? -1 : 1);
     const trackDiff = this._max - this._min;
 
     const dragPercent = drag / (trackWidth + TRACK_PADDING * 2);
@@ -664,7 +669,8 @@ export class UUIRangeSliderElement extends UUIFormControlWithBasicsMixin(
           <div
             id="inner-color-thumb"
             class="${this._movement ? 'active' : ''}"
-            style="left: ${this._lowValuePercentStart}%; right: ${this
+            style="inset-inline-start: ${this
+              ._lowValuePercentStart}%; inset-inline-end: ${this
               ._highValuePercentEnd}%">
             ${this._renderThumbValues()}
             <div class="${this._movement ? 'color active' : 'color'}"></div>
@@ -898,6 +904,9 @@ export class UUIRangeSliderElement extends UUIFormControlWithBasicsMixin(
       .step-wrapper svg {
         display: block;
       }
+      :host(:dir(rtl)) .step-wrapper svg {
+        transform: scaleX(-1);
+      }
 
       /** Step circles */
       .track-step {
@@ -977,6 +986,9 @@ export class UUIRangeSliderElement extends UUIFormControlWithBasicsMixin(
         position: absolute;
         transform: translateX(-50%);
       }
+      :host(:dir(rtl)) .step-values > span > span {
+        transform: translateX(50%);
+      }
 
       /** Input */
 
@@ -984,7 +996,8 @@ export class UUIRangeSliderElement extends UUIFormControlWithBasicsMixin(
         position: relative;
         width: 100%;
         inset-inline: 0px;
-        margin: -22px 5px 0 1px;
+        margin: -22px 0 0;
+        margin-inline: 1px 5px;
       }
 
       input {
@@ -1025,6 +1038,9 @@ export class UUIRangeSliderElement extends UUIFormControlWithBasicsMixin(
         bottom: 15px;
         position: absolute;
         transform: translateX(-50%);
+      }
+      :host(:dir(rtl)) .thumb-values > span > span {
+        transform: translateX(50%);
       }
 
       .combined-value {
