@@ -183,16 +183,7 @@ export class UUITabGroupElement extends LitElement {
         }
       });
 
-      // Check if there are any active tabs in the dropdown
-      const hasActiveHidden = this.#hiddenTabElements.some(
-        el => el.active && el !== linkedElement,
-      );
-
-      if (hasActiveHidden) {
-        this._moreButtonElement.classList.add('active-inside');
-      } else {
-        this._moreButtonElement.classList.remove('active-inside');
-      }
+      this.#updateMoreButtonActive();
     }
   };
 
@@ -248,8 +239,6 @@ export class UUITabGroupElement extends LitElement {
     this.#hiddenTabElements = [];
     this.#hiddenTabElementsMap.clear();
 
-    let hasActiveTabInDropdown = false;
-
     const len = this.#visibilityBreakpoints.length;
     for (let i = 0; i < len; i++) {
       const breakpoint = this.#visibilityBreakpoints[i];
@@ -278,9 +267,6 @@ export class UUITabGroupElement extends LitElement {
         this.#hiddenTabElements.push(proxyTab);
 
         tab.style.display = 'none';
-        if (tab.active) {
-          hasActiveTabInDropdown = true;
-        }
       }
     }
 
@@ -294,11 +280,7 @@ export class UUITabGroupElement extends LitElement {
       this._moreButtonElement.style.display = '';
     }
 
-    if (hasActiveTabInDropdown) {
-      this._moreButtonElement.classList.add('active-inside');
-    } else {
-      this._moreButtonElement.classList.remove('active-inside');
-    }
+    this.#updateMoreButtonActive();
 
     this.requestUpdate();
   }
