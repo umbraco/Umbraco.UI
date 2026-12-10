@@ -215,4 +215,47 @@ describe('UuiTabGroup with active set from code', () => {
       expect(moreButtonHighlighted()).toBe(false);
     });
   });
+
+  describe('after the group is moved', () => {
+    beforeEach(async () => {
+      const target = document.createElement('div');
+      target.style.width = '400px';
+      group.parentElement!.after(target);
+      target.append(group);
+      // Let the copies be rebuilt, so only the active observer can update them
+      await new Promise(r =>
+        requestAnimationFrame(() => requestAnimationFrame(r)),
+      );
+    });
+
+    it('selects a clicked tab', async () => {
+      tabs[1].click();
+
+      await vi.waitFor(() => {
+        expect(tabs[1].active).toBe(true);
+        expect(tabs[0].active).toBe(false);
+      });
+    });
+
+    it('selects the original when a copy is clicked', async () => {
+      lastCopy().click();
+
+      await vi.waitFor(() => {
+        expect(tabs[9].active).toBe(true);
+        expect(tabs[0].active).toBe(false);
+        expect(lastCopy().active).toBe(true);
+        expect(moreButtonHighlighted()).toBe(true);
+      });
+    });
+
+    it('follows active set from code on a collapsed tab', async () => {
+      tabs[0].active = false;
+      tabs[9].active = true;
+
+      await vi.waitFor(() => {
+        expect(lastCopy().active).toBe(true);
+        expect(moreButtonHighlighted()).toBe(true);
+      });
+    });
+  });
 });
