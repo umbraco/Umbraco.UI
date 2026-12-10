@@ -69,11 +69,15 @@ export class UUITabGroupElement extends LitElement {
   connectedCallback() {
     super.connectedCallback();
     this.#initialize();
+    // A move runs disconnectedCallback, and the slot does not fire slotchange again
+    if (this.hasUpdated) {
+      this.#onSlotChange();
+    }
   }
 
   disconnectedCallback() {
     super.disconnectedCallback();
-    this.#resizeObserver.unobserve(this);
+    this.#resizeObserver.disconnect();
     this.#cleanupTabs();
   }
 
