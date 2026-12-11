@@ -83,7 +83,7 @@ export class UUIAvatarGroupElement extends LitElement {
       }
 
       #overflow-indication {
-        margin-left: 6px;
+        margin-inline-start: 6px;
       }
     `,
   ];

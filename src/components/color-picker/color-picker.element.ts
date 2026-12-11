@@ -643,7 +643,7 @@ export class UUIColorPickerElement extends LabelMixin('label', LitElement) {
         padding: 0 0.75rem 0.75rem 0.75rem;
       }
       .color-picker__user-input uui-button {
-        border-left: var(--uui-input-border-width, 1px) solid
+        border-inline-start: var(--uui-input-border-width, 1px) solid
           var(--uui-input-border-color, var(--uui-color-border));
       }
       .color-picker__preview,
@@ -661,7 +661,7 @@ export class UUIColorPickerElement extends LabelMixin('label', LitElement) {
       }
       .color-picker__preview {
         cursor: copy;
-        margin-left: 0.75rem;
+        margin-inline-start: 0.75rem;
         border-radius: 50%;
       }
       .color-picker__trigger[disabled] {

@@ -107,17 +107,17 @@ export class UUICardUserElement extends UUICardElement {
       slot[name='tag'] {
         position: absolute;
         bottom: var(--uui-size-space-4);
-        right: var(--uui-size-space-4);
+        inset-inline-end: var(--uui-size-space-4);
         display: flex;
-        justify-content: right;
+        justify-content: flex-end;
       }
 
       slot[name='actions'] {
         position: absolute;
         top: var(--uui-size-space-3);
-        right: var(--uui-size-space-3);
+        inset-inline-end: var(--uui-size-space-3);
         display: flex;
-        justify-content: right;
+        justify-content: flex-end;
 
         opacity: 0;
         transition: opacity 120ms;

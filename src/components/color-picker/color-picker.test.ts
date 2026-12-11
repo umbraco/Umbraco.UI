@@ -314,3 +314,41 @@ describe('UUIColorPickerElement', () => {
     });
   });
 });
+
+describe('UUIColorPicker text direction', () => {
+  const sides = async (dir: string) => {
+    const picker = render(
+      html`<div dir=${dir} style="--uui-color-border: rgb(0, 0, 0)">
+        <uui-color-picker inline label="Colour"></uui-color-picker>
+      </div>`,
+    ).container.querySelector('uui-color-picker')!;
+    await picker.updateComplete;
+    const root = picker.shadowRoot!;
+    const preview = getComputedStyle(
+      root.querySelector('.color-picker__preview')!,
+    );
+    const button = getComputedStyle(
+      root.querySelector('.color-picker__user-input uui-button')!,
+    );
+    return dir === 'rtl'
+      ? {
+          previewStart: preview.marginRight,
+          previewEnd: preview.marginLeft,
+          buttonStart: button.borderRightWidth,
+          buttonEnd: button.borderLeftWidth,
+        }
+      : {
+          previewStart: preview.marginLeft,
+          previewEnd: preview.marginRight,
+          buttonStart: button.borderLeftWidth,
+          buttonEnd: button.borderRightWidth,
+        };
+  };
+
+  it('spaces the preview and separates the input buttons on their inline start', async () => {
+    const ltr = await sides('ltr');
+    expect(ltr.previewStart).not.toBe('0px');
+    expect(ltr.buttonStart).not.toBe('0px');
+    expect(await sides('rtl')).toEqual(ltr);
+  });
+});

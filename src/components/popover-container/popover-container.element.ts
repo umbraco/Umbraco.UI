@@ -61,7 +61,7 @@ export class UUIPopoverContainerElement extends LitElement {
   }
 
   /**
-   * Define the placement of the popover container.
+   * Define the placement of the popover container. For `top` and `bottom`, `start` and `end` follow the text direction.
    * @attr placement
    * @default 'bottom-start'
    */
@@ -287,8 +287,15 @@ export class UUIPopoverContainerElement extends LitElement {
   };
 
   #calculateAlignedPosition(targetRect: DOMRect, popoverRect: DOMRect) {
-    const isStart = this._actualPlacement.includes('-start');
-    const isEnd = this._actualPlacement.includes('-end');
+    const side = this._actualPlacement.split('-')[0];
+    // Start and end follow the text direction along the horizontal axis.
+    const mirrored =
+      (side === 'top' || side === 'bottom') &&
+      getComputedStyle(this).direction === 'rtl';
+    const isStart = this._actualPlacement.includes(
+      mirrored ? '-end' : '-start',
+    );
+    const isEnd = this._actualPlacement.includes(mirrored ? '-start' : '-end');
 
     // Alignment along the cross-axis
     const align = (pos: number, targetSize: number, popoverSize: number) => {
@@ -296,8 +303,6 @@ export class UUIPopoverContainerElement extends LitElement {
       if (isEnd) return pos + targetSize - popoverSize;
       return pos + targetSize / 2 - popoverSize / 2;
     };
-
-    const side = this._actualPlacement.split('-')[0];
 
     // For top/bottom: top is determined by placement, left by alignment
     // For left/right: left is determined by placement, top by alignment

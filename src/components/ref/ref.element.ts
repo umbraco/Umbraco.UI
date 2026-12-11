@@ -173,7 +173,7 @@ export class UUIRefElement extends SelectOnlyMixin(
         border: 0;
         padding: 0;
         background-color: transparent;
-        text-align: left;
+        text-align: start;
         color: var(--uui-color-text);
       }
       a {
@@ -194,17 +194,17 @@ export class UUIRefElement extends SelectOnlyMixin(
       }
 
       slot[name='actions']::slotted(*:first-child) {
-        margin-right: var(--uui-size-2);
+        margin-inline-end: var(--uui-size-2);
       }
       slot[name='actions'] {
         display: flex;
         align-items: center;
       }
       #tag-container::slotted(*) {
-        margin-left: calc(var(--uui-size-1));
+        margin-inline-start: calc(var(--uui-size-1));
       }
       #actions-container::slotted(*:first-child) {
-        margin-left: calc(var(--uui-size-2));
+        margin-inline-start: calc(var(--uui-size-2));
       }
       #actions-container {
         opacity: 0;

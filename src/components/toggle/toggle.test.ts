@@ -101,3 +101,47 @@ describe('UUIToggle', () => {
     });
   });
 });
+
+describe('UUIToggle text direction', () => {
+  // Distances from the inline start of the track, so both directions read the same.
+  const measure = async (dir: string, checked: boolean) => {
+    const toggle = render(
+      html`<div dir=${dir}>
+        <uui-toggle label="Toggle" ?checked=${checked}></uui-toggle>
+      </div>`,
+    ).container.querySelector('uui-toggle')!;
+    await toggle.updateComplete;
+    const track = toggle.shadowRoot!.querySelector('#toggle')!;
+    const trackRect = track.getBoundingClientRect();
+    const fromStart = (rect: DOMRect) =>
+      dir === 'rtl' ? trackRect.right - rect.right : rect.left - trackRect.left;
+    const knob = getComputedStyle(track, '::after');
+    const shift = new DOMMatrix(knob.transform).m41;
+    return {
+      knob:
+        dir === 'rtl'
+          ? parseFloat(knob.right) - shift
+          : parseFloat(knob.left) + shift,
+      checkedIcon: fromStart(
+        toggle
+          .shadowRoot!.querySelector('#icon-checked')!
+          .getBoundingClientRect(),
+      ),
+      uncheckedIcon: fromStart(
+        toggle
+          .shadowRoot!.querySelector('#icon-unchecked')!
+          .getBoundingClientRect(),
+      ),
+    };
+  };
+
+  for (const checked of [false, true]) {
+    it(`mirrors the knob and icons in rtl when ${checked ? 'checked' : 'unchecked'}`, async () => {
+      const ltr = await measure('ltr', checked);
+      const rtl = await measure('rtl', checked);
+      expect(rtl.knob).toBeCloseTo(ltr.knob, 1);
+      expect(rtl.checkedIcon).toBeCloseTo(ltr.checkedIcon, 1);
+      expect(rtl.uncheckedIcon).toBeCloseTo(ltr.uncheckedIcon, 1);
+    });
+  }
+});

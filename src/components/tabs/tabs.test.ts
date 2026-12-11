@@ -119,6 +119,27 @@ describe('UuiTab', () => {
   });
 });
 
+describe('UUITabGroup text direction', () => {
+  const dividerSides = async (dir: string) => {
+    const group = render(
+      html`<div dir=${dir}>
+        <uui-tab-group style="--uui-tab-divider: rgb(255, 0, 0)">
+          <uui-tab label="One">One</uui-tab>
+          <uui-tab label="Two">Two</uui-tab>
+        </uui-tab-group>
+      </div>`,
+    ).container.querySelector('uui-tab-group')!;
+    await group.updateComplete;
+    const style = getComputedStyle(group.querySelector('uui-tab')!);
+    return { left: style.borderLeftWidth, right: style.borderRightWidth };
+  };
+
+  it('puts the divider on the inline end of a tab', async () => {
+    expect(await dividerSides('ltr')).toEqual({ left: '0px', right: '1px' });
+    expect(await dividerSides('rtl')).toEqual({ left: '1px', right: '0px' });
+  });
+});
+
 describe('UuiTabGroup with active set from code', () => {
   let group: UUITabGroupElement;
   let tabs: UUITabElement[];

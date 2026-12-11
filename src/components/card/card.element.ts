@@ -162,7 +162,7 @@ export class UUICardElement extends SelectOnlyMixin(
         padding: 0;
         margin: 0 0 1px 0;
         background-color: transparent;
-        text-align: left;
+        text-align: start;
         color: var(--uui-color-text);
       }
 
@@ -266,7 +266,7 @@ export class UUICardElement extends SelectOnlyMixin(
       #select-checkbox {
         position: absolute;
         top: var(--uui-size-4);
-        left: var(--uui-size-4);
+        inset-inline-start: var(--uui-size-4);
         opacity: 0;
         transition: opacity 120ms;
         z-index: 3;

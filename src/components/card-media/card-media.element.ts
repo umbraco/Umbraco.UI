@@ -150,18 +150,18 @@ export class UUICardMediaElement extends UUICardElement {
       slot[name='tag'] {
         position: absolute;
         bottom: var(--uui-size-2);
-        right: var(--uui-size-4);
+        inset-inline-end: var(--uui-size-4);
         display: flex;
-        justify-content: right;
+        justify-content: flex-end;
         z-index: 2;
       }
 
       slot[name='actions'] {
         position: absolute;
         top: var(--uui-size-space-3);
-        right: var(--uui-size-space-3);
+        inset-inline-end: var(--uui-size-space-3);
         display: flex;
-        justify-content: right;
+        justify-content: flex-end;
         z-index: 2;
         opacity: 0;
         transition: opacity 120ms;
@@ -231,7 +231,7 @@ export class UUICardMediaElement extends UUICardElement {
         flex-direction: column;
         font-family: inherit;
         box-sizing: border-box;
-        text-align: left;
+        text-align: start;
         word-break: break-word;
         padding-top: var(--uui-size-space-3);
       }
@@ -251,7 +251,7 @@ export class UUICardMediaElement extends UUICardElement {
 
       #icon {
         display: inline-flex;
-        margin-right: var(--uui-size-1);
+        margin-inline-end: var(--uui-size-1);
       }
 
       #detail {

@@ -130,14 +130,14 @@ export class UUIToggleElement extends UUIBooleanInputElement {
       }
 
       #icon-checked {
-        margin-left: -0.45em;
-        left: calc((var(--uui-toggle-size) + 1px) * 0.5);
+        margin-inline-start: -0.45em;
+        inset-inline-start: calc((var(--uui-toggle-size) + 1px) * 0.5);
         color: var(--uui-color-interactive);
       }
 
       #icon-unchecked {
-        margin-right: -0.5em;
-        right: calc((var(--uui-toggle-size) + 1px) * 0.5);
+        margin-inline-end: -0.5em;
+        inset-inline-end: calc((var(--uui-toggle-size) + 1px) * 0.5);
         color: var(--uui-color-interactive);
       }
 
@@ -149,7 +149,7 @@ export class UUIToggleElement extends UUIBooleanInputElement {
         content: '';
         position: absolute;
         top: 1px;
-        left: 1px;
+        inset-inline-start: 1px;
         width: calc(var(--uui-toggle-size) - 2px);
         height: calc(var(--uui-toggle-size) - 2px);
         border-radius: 100px;
@@ -158,14 +158,17 @@ export class UUIToggleElement extends UUIBooleanInputElement {
         box-sizing: border-box;
         transition:
           width 120ms ease,
-          left 120ms ease,
+          inset-inline-start 120ms ease,
           transform 120ms ease,
           background-color 120ms;
       }
 
       input:checked ~ #toggle::after {
-        left: calc(100% - 2px);
+        inset-inline-start: calc(100% - 2px);
         transform: translateX(-100%);
+      }
+      :host(:dir(rtl)) input:checked ~ #toggle::after {
+        transform: translateX(100%);
       }
 
       input:focus-visible ~ #toggle {
