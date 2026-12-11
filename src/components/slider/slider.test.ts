@@ -305,3 +305,44 @@ describe('UuiSlider in Form', () => {
     });
   });
 });
+
+describe('UuiSlider text direction', () => {
+  const measure = async (dir: string) => {
+    const slider = render(
+      html`<div dir=${dir} style="width: 300px">
+        <uui-slider label="Slider" min="0" max="10" value="2"></uui-slider>
+      </div>`,
+    ).container.querySelector('uui-slider')!;
+    await vi.waitFor(() =>
+      expect(
+        slider.shadowRoot!.querySelectorAll('#step-values > span').length,
+      ).toBe(11),
+    );
+    const host = slider.getBoundingClientRect();
+    const fromStart = (part: Element) => {
+      const rect = part.getBoundingClientRect();
+      const centre = rect.left + rect.width / 2;
+      return dir === 'rtl' ? host.right - centre : centre - host.left;
+    };
+    return {
+      thumb: fromStart(slider.shadowRoot!.querySelector('#thumb')!),
+      steps: Array.from(
+        slider.shadowRoot!.querySelectorAll('#step-values > span > span'),
+        fromStart,
+      ),
+    };
+  };
+
+  it('places the thumb from the inline start, like the native input', async () => {
+    const ltr = await measure('ltr');
+    const rtl = await measure('rtl');
+    expect(rtl.thumb).toBeCloseTo(ltr.thumb, 1);
+  });
+
+  it('centres the step values on their steps', async () => {
+    const ltr = await measure('ltr');
+    const rtl = await measure('rtl');
+    expect(rtl.steps.length).toBe(11);
+    rtl.steps.forEach((step, i) => expect(step).toBeCloseTo(ltr.steps[i], 1));
+  });
+});

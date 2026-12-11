@@ -349,7 +349,9 @@ export class UUISliderElement extends UUIFormControlWithBasicsMixin(
         </svg>
 
         <div id="track-inner" aria-hidden="true">
-          <div id="thumb" style=${styleMap({ left: this._sliderPosition })}>
+          <div
+            id="thumb"
+            style=${styleMap({ 'inset-inline-start': this._sliderPosition })}>
             ${this.hideValueLabel
               ? null
               : html`<div id="thumb-label">${this.value}</div>`}
@@ -428,7 +430,7 @@ export class UUISliderElement extends UUIFormControlWithBasicsMixin(
         justify-content: center;
         top: 2px;
         bottom: 0;
-        left: 0;
+        inset-inline-start: 0;
         height: 17px;
         width: 17px;
         margin-left: -8px;
@@ -488,6 +490,9 @@ export class UUISliderElement extends UUIFormControlWithBasicsMixin(
         display: inline-block;
         text-align: center;
         font-size: var(--uui-type-small-size);
+      }
+      :host(:dir(rtl)) #step-values > span > span {
+        transform: translateX(50%);
       }
 
       #step-values > span:last-child {
