@@ -786,15 +786,15 @@ export class UUIRangeSliderElement extends UUIFormControlWithBasicsMixin(
   static override readonly styles = [
     css`
       :host {
-        --color-interactive: var(--uui-color-selected);
-        --color-hover: var(--uui-color-selected-emphasis);
+        --color-interactive: var(--uui-color-selected-standalone);
+        --color-hover: var(--uui-color-selected-standalone);
         --color-focus: var(--uui-color-focus);
         min-height: 30px;
       }
 
       :host([error]) {
         --color-interactive: var(--uui-color-invalid-standalone);
-        --color-hover: var(--uui-color-invalid);
+        --color-hover: var(--uui-color-invalid-standalone);
       }
 
       #range-slider {

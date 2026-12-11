@@ -437,7 +437,7 @@ export class UUISliderElement extends UUIFormControlWithBasicsMixin(
         box-sizing: border-box;
 
         background-color: var(--uui-color-surface);
-        border: 3px solid var(--uui-color-selected);
+        border: 3px solid var(--uui-color-selected-standalone);
       }
       :host([disabled]) #thumb {
         background-color: var(--uui-color-disabled);
@@ -453,7 +453,7 @@ export class UUISliderElement extends UUIFormControlWithBasicsMixin(
         width: 40px;
         margin-left: -20px;
         text-align: center;
-        color: var(--uui-color-selected);
+        color: var(--uui-color-selected-standalone);
       }
 
       #step-values {

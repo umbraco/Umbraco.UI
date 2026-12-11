@@ -421,7 +421,7 @@ export class UUIButtonElement extends UUIFormControlWithBasicsMixin(
       :host(:not([color]):not([look='primary'])),
       :host([color='']:not([look='primary'])),
       :host([color='default']:not([look='primary'])) {
-        --uui-button-contrast-hover: var(--uui-color-default-emphasis);
+        --uui-button-contrast-hover: var(--uui-color-default-standalone);
       }
 
       :host([color='warning'][look='outline']) #button,

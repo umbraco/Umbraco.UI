@@ -64,7 +64,10 @@ export class UUITableRowElement extends SelectOnlyMixin(
       }
       :host([selected]) {
         outline: 2px solid
-          var(--uui-table-row-color-selected, var(--uui-color-selected));
+          var(
+            --uui-table-row-color-selected,
+            var(--uui-color-selected-standalone)
+          );
       }
       :host([selected]:focus) {
         outline-color: var(--uui-color-focus);
