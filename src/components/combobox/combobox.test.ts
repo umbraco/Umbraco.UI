@@ -18,6 +18,18 @@ import '../symbol-expand/symbol-expand.js';
 describe('UUIComboboxElement', () => {
   let element: UUIComboboxElement;
 
+  const activeValue = () =>
+    Array.from(
+      element.querySelectorAll<UUIComboboxListOptionElement>(
+        'uui-combobox-list-option',
+      ),
+    ).find(option => option.active)?.value;
+
+  const innerInput = () =>
+    element
+      .shadowRoot!.querySelector('#combobox-input')!
+      .shadowRoot!.querySelector('input')!;
+
   beforeEach(async () => {
     element = render(html`
       <uui-combobox>
@@ -92,11 +104,6 @@ describe('UUIComboboxElement', () => {
       )!;
       expect(getComputedStyle(wrapper).marginRight).toBe('0px');
     });
-
-    const innerInput = () =>
-      element
-        .shadowRoot!.querySelector('#combobox-input')!
-        .shadowRoot!.querySelector('input')!;
 
     it('does not force a min-width on the input in single mode', () => {
       expect(getComputedStyle(innerInput()).minWidth).toBe('0px');
@@ -190,6 +197,65 @@ describe('UUIComboboxElement', () => {
       const event = await listener;
       expect(event).not.toBe(null);
       expect(element.value).toBe('value2');
+    });
+
+    it('moves to the last and first option with End and Home outside a text field', async () => {
+      element.dispatchEvent(
+        new KeyboardEvent('keydown', { key: 'End', code: 'End' }),
+      );
+      await element.updateComplete;
+      expect(activeValue()).toBe('value3');
+
+      element.dispatchEvent(
+        new KeyboardEvent('keydown', { key: 'Home', code: 'Home' }),
+      );
+      await element.updateComplete;
+      expect(activeValue()).toBe('value1');
+    });
+
+    describe('in the text field', () => {
+      // What the caret does is up to the browser and OS, so check that the list leaves the key alone
+      const pressInInput = (code: 'Home' | 'End', shiftKey = false) => {
+        const event = new KeyboardEvent('keydown', {
+          key: code,
+          code,
+          shiftKey,
+          bubbles: true,
+          composed: true,
+          cancelable: true,
+        });
+        innerInput().dispatchEvent(event);
+        return event;
+      };
+
+      beforeEach(async () => {
+        element.dispatchEvent(
+          new KeyboardEvent('keydown', { key: 'End', code: 'End' }),
+        );
+        element.dispatchEvent(
+          new KeyboardEvent('keydown', { key: 'ArrowUp', code: 'ArrowUp' }),
+        );
+        await element.updateComplete;
+        expect(activeValue()).toBe('value2');
+      });
+
+      it('leaves Home to the text field and keeps the active option', async () => {
+        expect(pressInInput('Home').defaultPrevented).toBe(false);
+        await element.updateComplete;
+        expect(activeValue()).toBe('value2');
+      });
+
+      it('leaves End to the text field and keeps the active option', async () => {
+        expect(pressInInput('End').defaultPrevented).toBe(false);
+        await element.updateComplete;
+        expect(activeValue()).toBe('value2');
+      });
+
+      it('leaves Shift+Home to the text field, so the text can be selected', async () => {
+        expect(pressInInput('Home', true).defaultPrevented).toBe(false);
+        await element.updateComplete;
+        expect(activeValue()).toBe('value2');
+      });
     });
   });
 });

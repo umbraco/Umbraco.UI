@@ -262,6 +262,10 @@ export class UUIComboboxListElement extends LitElement {
 
   private readonly _onKeyDown = (e: KeyboardEvent) => {
     if (this._options.length <= 0) return;
+    // In a text field, Home and End move the caret, so leave them to it
+    if ((e.code === 'Home' || e.code === 'End') && this.#isFromTextField(e)) {
+      return;
+    }
 
     switch (e.code) {
       case 'ArrowUp':
@@ -305,6 +309,14 @@ export class UUIComboboxListElement extends LitElement {
         break;
     }
   };
+
+  #isFromTextField(e: KeyboardEvent) {
+    const origin = e.composedPath()[0];
+    return (
+      origin instanceof HTMLInputElement ||
+      origin instanceof HTMLTextAreaElement
+    );
+  }
 
   render() {
     return html` <slot @slotchange=${this._onSlotChange}></slot> `;
