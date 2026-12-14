@@ -145,3 +145,50 @@ describe('UUIToggle text direction', () => {
     });
   }
 });
+
+describe('UUIToggle readonly', () => {
+  // Distinct token values, as no theme is loaded in tests.
+  const tokens = [
+    '--uui-color-disabled-standalone: rgb(2, 2, 2)',
+    '--uui-color-selected: rgb(3, 3, 3)',
+    '--uui-color-selected-standalone: rgb(4, 4, 4)',
+    '--uui-color-selected-contrast: rgb(5, 5, 5)',
+    '--uui-color-divider-standalone: rgb(6, 6, 6)',
+    '--uui-color-border-standalone: rgb(7, 7, 7)',
+  ].join(';');
+
+  const renderToggle = async (readonly: boolean, checked: boolean) => {
+    const toggle = render(
+      html`<div style=${tokens}>
+        <uui-toggle
+          label="Toggle"
+          ?readonly=${readonly}
+          ?checked=${checked}></uui-toggle>
+      </div>`,
+    ).container.querySelector('uui-toggle')!;
+    await toggle.updateComplete;
+    return toggle.shadowRoot!;
+  };
+
+  for (const checked of [false, true]) {
+    it(`draws the track with the read-only colours when ${checked ? 'checked' : 'unchecked'}`, async () => {
+      const editable = getComputedStyle(
+        (await renderToggle(false, checked)).querySelector('#toggle')!,
+      );
+      const readonly = getComputedStyle(
+        (await renderToggle(true, checked)).querySelector('#toggle')!,
+      );
+      expect(readonly.backgroundColor).toBe('rgba(0, 0, 0, 0)');
+      expect(readonly.borderColor).toBe('rgb(2, 2, 2)');
+      expect(readonly.backgroundColor).not.toBe(editable.backgroundColor);
+    });
+  }
+
+  it('keeps the checked value in the selected colour', async () => {
+    const root = await renderToggle(true, true);
+    expect(getComputedStyle(root.querySelector('#icon-checked')!).color).toBe(
+      'rgb(4, 4, 4)',
+    );
+    expect(getComputedStyle(root.querySelector('label')!).opacity).toBe('1');
+  });
+});
