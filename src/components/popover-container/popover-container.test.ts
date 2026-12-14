@@ -508,3 +508,55 @@ describe('UUIPopoverContainerElement', () => {
     });
   });
 });
+
+describe('UUIPopoverContainerElement start and end placement', () => {
+  const open = async (dir: string, placement: string) => {
+    const main = render(html`
+      <main dir=${dir}>
+        <uui-button
+          id="placement-trigger"
+          popovertarget="placement-popover"
+          label="Open"
+          style="position:fixed; top:80px; left:20px; width:150px;"></uui-button>
+        <uui-popover-container
+          id="placement-popover"
+          popover
+          placement=${placement}>
+          <div style="width:100px; height:50px;">Content</div>
+        </uui-popover-container>
+      </main>
+    `).container.querySelector('main')!;
+    const popover = main.querySelector(
+      '#placement-popover',
+    ) as UUIPopoverContainerElement;
+    const trigger = main.querySelector('#placement-trigger') as HTMLElement;
+    trigger.click();
+    await expect.poll(() => popover.style.opacity, { timeout: 5000 }).toBe('1');
+    return {
+      target: trigger.getBoundingClientRect(),
+      popover: popover.getBoundingClientRect(),
+    };
+  };
+
+  const aligned = [
+    { dir: 'ltr', placement: 'bottom-start', edge: 'left' },
+    { dir: 'ltr', placement: 'bottom-end', edge: 'right' },
+    { dir: 'ltr', placement: 'top-start', edge: 'left' },
+    { dir: 'rtl', placement: 'bottom-start', edge: 'right' },
+    { dir: 'rtl', placement: 'bottom-end', edge: 'left' },
+    { dir: 'rtl', placement: 'top-end', edge: 'left' },
+  ] as const;
+
+  for (const { dir, placement, edge } of aligned) {
+    it(`aligns ${placement} with the ${edge} edge of the target in ${dir}`, async () => {
+      const { target, popover } = await open(dir, placement);
+      expect(popover[edge]).toBeCloseTo(target[edge], 0);
+    });
+  }
+
+  it('keeps the left and right sides physical in rtl', async () => {
+    const { target, popover } = await open('rtl', 'right-start');
+    expect(popover.left).toBeCloseTo(target.right, 0);
+    expect(popover.top).toBeCloseTo(target.top, 0);
+  });
+});

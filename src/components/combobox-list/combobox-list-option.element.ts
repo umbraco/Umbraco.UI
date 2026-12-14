@@ -94,7 +94,7 @@ export class UUIComboboxListOptionElement extends SelectableMixin(
         outline: 2px solid transparent;
         outline-offset: -2px;
         padding: var(--uui-size-2);
-        padding-left: var(--uui-size-3);
+        padding-inline-start: var(--uui-size-3);
       }
 
       :host(:first-child) {
@@ -168,7 +168,7 @@ export class UUIComboboxListOptionElement extends SelectableMixin(
         min-width: 16px;
         border: 2px solid var(--uui-color-border-standalone);
         border-radius: 3px;
-        margin-right: var(--uui-size-2);
+        margin-inline-end: var(--uui-size-2);
         vertical-align: middle;
         box-sizing: border-box;
         position: relative;

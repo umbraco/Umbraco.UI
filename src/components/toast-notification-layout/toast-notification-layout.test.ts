@@ -43,3 +43,32 @@ describe('UUIToastNotificationLayoutElement', () => {
     });
   });
 });
+
+describe('UUIToastNotificationLayout text direction', () => {
+  const actionsInset = async (dir: string) => {
+    const layout = render(
+      html`<div dir=${dir} style="width:400px">
+        <uui-toast-notification-layout headline="Headline">
+          Message
+          <span
+            slot="actions"
+            style="display:inline-block;width:40px;height:20px"></span>
+        </uui-toast-notification-layout>
+      </div>`,
+    ).container.querySelector('uui-toast-notification-layout')!;
+    await layout.updateComplete;
+    const message = layout
+      .shadowRoot!.querySelector('#message')!
+      .getBoundingClientRect();
+    const actions = layout
+      .querySelector('[slot="actions"]')!
+      .getBoundingClientRect();
+    return dir === 'rtl'
+      ? actions.left - message.left
+      : message.right - actions.right;
+  };
+
+  it('places the actions at the inline end', async () => {
+    expect(await actionsInset('rtl')).toBeCloseTo(await actionsInset('ltr'), 1);
+  });
+});

@@ -61,7 +61,7 @@ export class UUIToastNotificationLayoutElement extends LitElement {
         justify-content: flex-end;
         */
         display: block;
-        float: right;
+        float: inline-end;
 
         margin-top: var(--uui-size-space-4);
         margin-bottom: calc(var(--uui-size-space-2) * -1);

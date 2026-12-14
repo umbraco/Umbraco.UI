@@ -122,3 +122,37 @@ describe('UUIRefNodeElement', () => {
     });
   });
 });
+
+describe('UUIRefNode text direction', () => {
+  const measure = async (dir: string) => {
+    const node = render(
+      html`<div
+        dir=${dir}
+        style="--uui-size-1: 3px; --uui-size-2: 6px; --uui-size-3: 9px; width:400px">
+        <uui-ref-node name="Name">
+          <span
+            slot="icon"
+            style="display:inline-block;width:20px;height:20px"></span>
+        </uui-ref-node>
+      </div>`,
+    ).container.querySelector('uui-ref-node')!;
+    await node.updateComplete;
+    const host = node.getBoundingClientRect();
+    const icon = node
+      .shadowRoot!.querySelector('#icon')!
+      .getBoundingClientRect();
+    const name = node
+      .shadowRoot!.querySelector('#name')!
+      .getBoundingClientRect();
+    return dir === 'rtl'
+      ? { inset: host.right - icon.right, gap: icon.left - name.right }
+      : { inset: icon.left - host.left, gap: name.left - icon.right };
+  };
+
+  it('spaces the icon from the edge and the name in both directions', async () => {
+    const ltr = await measure('ltr');
+    const rtl = await measure('rtl');
+    expect(rtl.inset).toBeCloseTo(ltr.inset, 1);
+    expect(rtl.gap).toBeCloseTo(ltr.gap, 1);
+  });
+});

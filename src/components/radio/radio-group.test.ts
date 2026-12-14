@@ -338,3 +338,29 @@ describe('UUIRadio keyboard accessibility', () => {
     expect(radio.checked).toBe(false);
   });
 });
+
+describe('UUIRadio text direction', () => {
+  const labelGap = async (dir: string) => {
+    const radio = render(
+      html`<div dir=${dir} style="--uui-size-2: 6px">
+        <uui-radio label="Label"></uui-radio>
+      </div>`,
+    ).container.querySelector('uui-radio')!;
+    await radio.updateComplete;
+    const button = radio
+      .shadowRoot!.querySelector('#button')!
+      .getBoundingClientRect();
+    const label = radio
+      .shadowRoot!.querySelector('#label')!
+      .getBoundingClientRect();
+    return dir === 'rtl'
+      ? button.left - label.right
+      : label.left - button.right;
+  };
+
+  it('spaces the label from the radio button in both directions', async () => {
+    const ltr = await labelGap('ltr');
+    expect(ltr).toBeGreaterThan(0);
+    expect(await labelGap('rtl')).toBeCloseTo(ltr, 1);
+  });
+});

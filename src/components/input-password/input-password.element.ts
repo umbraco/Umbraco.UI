@@ -65,7 +65,7 @@ export class UUIInputPasswordElement extends UUIInputElement {
     ...UUIInputElement.styles,
     css`
       #eye {
-        margin-left: -6px;
+        margin-inline-start: -6px;
       }
 
       #clear:hover {

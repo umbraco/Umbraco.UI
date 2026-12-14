@@ -270,7 +270,7 @@ export class UUIColorSwatchElement extends LabelMixin(
         border: none;
         padding: 0;
         margin: 0;
-        text-align: left;
+        text-align: start;
         border-radius: var(--uui-border-radius-2);
         overflow: hidden;
         width: 100%;

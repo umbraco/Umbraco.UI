@@ -149,3 +149,32 @@ describe('UuiResponsiveContainer', () => {
     });
   });
 });
+
+describe('UUIResponsiveContainer text direction', () => {
+  // The gap belongs on the side of the more button that faces the items.
+  const moreButtonGap = async (dir: string, collapse: string) => {
+    const container = render(
+      html`<div dir=${dir} style="--uui-size-3: 9px">
+        <uui-responsive-container collapse=${collapse}>
+          <span>Item</span>
+        </uui-responsive-container>
+      </div>`,
+    ).container.querySelector('uui-responsive-container')!;
+    await container.updateComplete;
+    const style = getComputedStyle(
+      container.shadowRoot!.querySelector('#more-button')!,
+    );
+    const facesItemsOnTheLeft = (dir === 'rtl') === (collapse === 'start');
+    return facesItemsOnTheLeft
+      ? { towardsItems: style.marginLeft, away: style.marginRight }
+      : { towardsItems: style.marginRight, away: style.marginLeft };
+  };
+
+  for (const collapse of ['start', 'end']) {
+    it(`spaces the more button from the items when collapsing at the ${collapse}`, async () => {
+      const ltr = await moreButtonGap('ltr', collapse);
+      expect(ltr.towardsItems).not.toBe('0px');
+      expect(await moreButtonGap('rtl', collapse)).toEqual(ltr);
+    });
+  }
+});

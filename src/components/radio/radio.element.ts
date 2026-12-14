@@ -187,7 +187,7 @@ export class UUIRadioElement extends LitElement {
         background-color: var(--uui-color-surface);
         border: 1px solid var(--uui-color-border-standalone);
         border-radius: 100%;
-        margin-right: calc(var(--uui-size-2) * 2);
+        margin-inline-end: calc(var(--uui-size-2) * 2);
         position: relative;
         flex: 0 0 var(--uui-radio-button-size);
         transition: border-color 120ms;

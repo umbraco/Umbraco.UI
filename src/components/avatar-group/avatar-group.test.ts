@@ -1,4 +1,5 @@
 import './avatar-group.js';
+import '../avatar/avatar.js';
 import { html } from 'lit';
 import { render } from 'vitest-browser-lit';
 import { axeRun } from '../../internal/test/a11y.js';
@@ -7,7 +8,9 @@ import { UUIAvatarGroupElement } from './avatar-group.element';
 describe('UuiAvatarGroup', () => {
   let element: UUIAvatarGroupElement;
   beforeEach(async () => {
-    element = render(html`<uui-avatar-group></uui-avatar-group>`).container.querySelector('uui-avatar-group')!;
+    element = render(
+      html`<uui-avatar-group></uui-avatar-group>`,
+    ).container.querySelector('uui-avatar-group')!;
 
     await element.updateComplete;
   });
@@ -55,12 +58,14 @@ describe('UuiAvatarGroup', () => {
 describe('UuiAvatarGroup Limit', async () => {
   let avatarGroup: UUIAvatarGroupElement;
   beforeEach(async () => {
-    avatarGroup = render(html` <uui-avatar-group .limit="${2}">
+    avatarGroup = render(
+      html` <uui-avatar-group .limit="${2}">
         <uui-avatar name="First Last"></uui-avatar>
         <uui-avatar name="First Last"></uui-avatar>
         <uui-avatar name="First Last"></uui-avatar>
         <uui-avatar name="First Last"></uui-avatar>
-      </uui-avatar-group>`).container.querySelector('uui-avatar-group')!;
+      </uui-avatar-group>`,
+    ).container.querySelector('uui-avatar-group')!;
 
     await avatarGroup.updateComplete;
   });
@@ -79,14 +84,45 @@ describe('UuiAvatarGroup Limit', async () => {
   });
 
   it('Does not show limit text when not set', async () => {
-    avatarGroup = render(html` <uui-avatar-group>
+    avatarGroup = render(
+      html` <uui-avatar-group>
         <uui-avatar name="First Last"></uui-avatar>
         <uui-avatar name="First Last"></uui-avatar>
-      </uui-avatar-group>`).container.querySelector('uui-avatar-group')!;
+      </uui-avatar-group>`,
+    ).container.querySelector('uui-avatar-group')!;
 
     await avatarGroup.updateComplete;
 
     const small = avatarGroup.shadowRoot!.querySelector('small');
     expect(small).toBe(null);
+  });
+});
+
+describe('UUIAvatarGroup text direction', () => {
+  const overflowGap = async (dir: string) => {
+    const group = render(
+      html`<div dir=${dir}>
+        <uui-avatar-group limit="1">
+          <uui-avatar name="Ada Lovelace"></uui-avatar>
+          <uui-avatar name="Alan Turing"></uui-avatar>
+        </uui-avatar-group>
+      </div>`,
+    ).container.querySelector('uui-avatar-group')!;
+    await expect
+      .poll(() => group.shadowRoot!.querySelector('#overflow-indication'))
+      .toBeTruthy();
+    const avatar = group.querySelector('uui-avatar')!.getBoundingClientRect();
+    const overflow = group
+      .shadowRoot!.querySelector('#overflow-indication')!
+      .getBoundingClientRect();
+    return dir === 'rtl'
+      ? avatar.left - overflow.right
+      : overflow.left - avatar.right;
+  };
+
+  it('spaces the overflow count from the avatars in both directions', async () => {
+    const ltr = await overflowGap('ltr');
+    expect(ltr).toBeGreaterThan(0);
+    expect(await overflowGap('rtl')).toBeCloseTo(ltr, 1);
   });
 });

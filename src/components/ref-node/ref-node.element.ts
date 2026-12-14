@@ -189,7 +189,7 @@ export class UUIRefNodeElement extends UUIRefElement {
         align-items: center;
         line-height: 1.2em;
         padding: calc(var(--uui-size-3));
-        padding-right: 0;
+        padding-inline-end: 0;
         width: calc(100% - 2 * var(--uui-size-3));
         min-width: 0;
       }
@@ -205,7 +205,7 @@ export class UUIRefNodeElement extends UUIRefElement {
 
       #icon {
         font-size: 1.2em;
-        margin-right: var(--uui-size-1);
+        margin-inline-end: var(--uui-size-1);
         display: flex;
         align-items: center;
         justify-content: center;

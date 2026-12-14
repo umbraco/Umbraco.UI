@@ -114,7 +114,7 @@ export class UUIFilePreviewElement extends LitElement {
       slot[name='actions']::slotted(*) {
         position: absolute;
         top: 8px;
-        right: 8px;
+        inset-inline-end: 8px;
         max-width: 100%;
         height: 32px;
         font-size: 13px;
