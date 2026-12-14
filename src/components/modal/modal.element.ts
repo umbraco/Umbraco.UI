@@ -93,7 +93,7 @@ export class UUIModalElement extends LitElement {
     this._dialogElement?.addEventListener('keydown', this.#onKeyDown);
   }
 
-  #onCancel = (event: Event) => {
+  readonly #onCancel = (event: Event) => {
     if (this.closable) {
       this.close(event);
     } else {
@@ -102,7 +102,7 @@ export class UUIModalElement extends LitElement {
   };
 
   // A repeated Escape with no user activation in between closes the dialog even when `cancel` is prevented, so stop the close request at its source.
-  #onKeyDown = (event: KeyboardEvent) => {
+  readonly #onKeyDown = (event: KeyboardEvent) => {
     if (!this.closable && event.key === 'Escape') event.preventDefault();
   };
 
