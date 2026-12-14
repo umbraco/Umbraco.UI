@@ -1,6 +1,7 @@
 import { UUIFormControlWithBasicsMixin } from '../../internal/mixins/index.js';
 import { css, html, LitElement, nothing } from 'lit';
 import { property, query, state } from 'lit/decorators.js';
+import { live } from 'lit/directives/live.js';
 
 import { UUISelectEvent } from './UUISelectEvent.js';
 
@@ -8,6 +9,9 @@ export interface UUISelectOption {
   name: string;
   value: string;
   group?: string;
+  /**
+   * Selects this option when the options are set. Prefer setting `value` on the select.
+   */
   selected?: boolean;
   disabled?: boolean;
 }
@@ -70,7 +74,8 @@ export class UUISelectElement extends UUIFormControlWithBasicsMixin(
   readonly = false;
 
   /**
-   * An array of options to be rendered by the element. The option interface has up to 5 properties:
+   * An array of options to be rendered by the element. Set `value` to the value of the option to select.
+   * If any option sets `selected`, the options decide the value each time they are set instead. The option interface has up to 5 properties:
    * `interface UUISelectOption {
     name: string;
     value: string;
@@ -150,14 +155,17 @@ export class UUISelectElement extends UUIFormControlWithBasicsMixin(
     if (changedProperties.has('options')) {
       this._extractGroups();
       this._values = this.options.map(option => option.value);
-      const selected = this.options.find(option => option.selected);
-      this.value = selected ? selected.value : '';
+      if (this.options.some(option => option.selected !== undefined)) {
+        this.value = this.options.find(option => option.selected)?.value ?? '';
+      }
     }
 
-    if (changedProperties.has('value')) {
-      this.value = this._values.includes(this.value as string)
-        ? this.value
-        : '';
+    // With no options there is nothing to match the value against, so it is held until they arrive.
+    if (
+      this.options.length > 0 &&
+      !this._values.includes(this.value as string)
+    ) {
+      this.value = '';
     }
     if (changedProperties.has('disabledGroups')) this._createDisabledGroups();
   }
@@ -177,12 +185,11 @@ export class UUISelectElement extends UUIFormControlWithBasicsMixin(
   private _renderOption(
     name: string,
     value: string,
-    selected: boolean | undefined,
     disabled: boolean | undefined,
   ) {
     return html`<option
       value="${value}"
-      ?selected=${selected}
+      .selected=${live(value === this.value)}
       ?disabled=${disabled}>
       ${name}
     </option>`;
@@ -201,12 +208,7 @@ export class UUISelectElement extends UUIFormControlWithBasicsMixin(
             )}>
             ${this.options.map(option =>
               option.group === group
-                ? this._renderOption(
-                    option.name,
-                    option.value,
-                    option.selected,
-                    option.disabled,
-                  )
+                ? this._renderOption(option.name, option.value, option.disabled)
                 : '',
             )}
           </optgroup>`,
@@ -229,19 +231,19 @@ export class UUISelectElement extends UUIFormControlWithBasicsMixin(
       aria-label=${this.label}
       @change=${this.setValue}
       ?disabled=${this.disabled}
-      .name=${this.name}
-      .value=${this.value as string}>
-      <option disabled selected value="" hidden>${this.placeholder}</option>
+      .name=${this.name}>
+      <option
+        disabled
+        value=""
+        hidden
+        .selected=${live(!this._values.includes(this.value as string))}>
+        ${this.placeholder}
+      </option>
       ${this._renderGrouped()}
       ${this.options
         .filter(option => !option.group)
         .map(option =>
-          this._renderOption(
-            option.name,
-            option.value,
-            option.selected,
-            option.disabled,
-          ),
+          this._renderOption(option.name, option.value, option.disabled),
         )}
     </select>`;
   }

@@ -53,10 +53,7 @@ const options: Array<UUISelectOption> = [
   { name: 'Strawberry', value: 'red' },
 ];
 
-const preselectedOptions: Array<UUISelectOption> = options.map(option => {
-  if (option.name === 'Aubergine') return { ...option, selected: true };
-  return option;
-});
+const preselectedValue: string = 'purple';
 
 const groupedOptions: Array<UUISelectOption> = options.map(option => {
   if (options.indexOf(option) <= 2) return { ...option, group: 'Vegetables' };
@@ -71,8 +68,9 @@ export const Default: Story = {
 
 export const Preselected: Story = {
   args: {
-    options: preselectedOptions,
+    options: options,
     label: 'Preselected',
+    value: preselectedValue,
   },
   parameters: {
     controls: { include: ['placeholder'] },
@@ -81,13 +79,13 @@ export const Preselected: Story = {
         format: false,
         language: 'jsx',
         code: `
-<uui-select placeholder="Select an option"></uui-select>
+<uui-select placeholder="Select an option" value="purple"></uui-select>
 
 //this is an example of array you need to pass to the select component to print the options
 const options: Array<UUISelectOption> = [
 { name: 'Carrot', value: 'orange' },
 { name: 'Cucumber', value: 'green' },
-{ name: 'Aubergine', value: 'purple', selected: true },
+{ name: 'Aubergine', value: 'purple' },
 { name: 'Blueberry', value: 'Blue' },
 { name: 'Banana', value: 'yellow' },
 { name: 'Strawberry', value: 'red' },
@@ -162,7 +160,8 @@ export const Readonly: Story = {
   args: {
     readonly: true,
     label: 'Label',
-    options: preselectedOptions,
+    options: options,
+    value: preselectedValue,
   },
   parameters: {
     docs: {
