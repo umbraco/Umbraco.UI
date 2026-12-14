@@ -151,7 +151,8 @@ export class UUICardElement extends SelectOnlyMixin(
         height: 100%;
         z-index: 1;
         box-sizing: border-box;
-        border: var(--uui-card-border-width) solid var(--uui-color-invalid);
+        border: var(--uui-card-border-width) solid
+          var(--uui-color-invalid-standalone);
         border-radius: var(--uui-border-radius-2);
       }
 
@@ -162,7 +163,7 @@ export class UUICardElement extends SelectOnlyMixin(
         padding: 0;
         margin: 0 0 1px 0;
         background-color: transparent;
-        text-align: left;
+        text-align: start;
         color: var(--uui-color-text);
       }
 
@@ -201,11 +202,11 @@ export class UUICardElement extends SelectOnlyMixin(
         width: 100%;
         height: 100%;
         box-sizing: border-box;
-        border: 2px solid var(--uui-color-selected);
+        border: 2px solid var(--uui-color-selected-standalone);
         border-radius: calc(var(--uui-border-radius-2) + 2px);
         box-shadow:
-          0 0 4px 0 var(--uui-color-selected),
-          inset 0 0 2px 0 var(--uui-color-selected);
+          0 0 4px 0 var(--uui-color-selected-standalone),
+          inset 0 0 2px 0 var(--uui-color-selected-standalone);
       }
       :host([selected]) #select-border {
         opacity: 1;
@@ -266,7 +267,7 @@ export class UUICardElement extends SelectOnlyMixin(
       #select-checkbox {
         position: absolute;
         top: var(--uui-size-4);
-        left: var(--uui-size-4);
+        inset-inline-start: var(--uui-size-4);
         opacity: 0;
         transition: opacity 120ms;
         z-index: 3;

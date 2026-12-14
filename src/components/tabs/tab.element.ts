@@ -148,7 +148,7 @@ export class UUITabElement extends ActiveMixin(LabelMixin('', LitElement)) {
       }
 
       :host(:not([disabled])) #button:hover {
-        color: var(--uui-tab-text-hover, var(--uui-color-default-emphasis));
+        color: var(--uui-tab-text-hover, var(--uui-color-default-standalone));
       }
 
       :host(:not([disabled])) #button:active {
@@ -169,7 +169,7 @@ export class UUITabElement extends ActiveMixin(LabelMixin('', LitElement)) {
       #button::before {
         content: '';
         position: absolute;
-        background-color: var(--uui-color-current);
+        background-color: var(--uui-color-current-standalone);
         opacity: 0;
       }
       :host([active]) #button::before {
@@ -196,10 +196,11 @@ export class UUITabElement extends ActiveMixin(LabelMixin('', LitElement)) {
       :host([orientation='vertical']) #button::before {
         top: auto;
         bottom: auto;
-        border-radius: 0 var(--uui-border-radius) var(--uui-border-radius) 0;
+        border-start-end-radius: var(--uui-border-radius);
+        border-end-end-radius: var(--uui-border-radius);
         height: calc(100% - 12px);
         width: 0px;
-        left: 0;
+        inset-inline-start: 0;
         transition:
           opacity linear 120ms,
           width ease-in-out 120ms;
@@ -209,7 +210,7 @@ export class UUITabElement extends ActiveMixin(LabelMixin('', LitElement)) {
       }
 
       #button:hover::before {
-        background-color: var(--uui-color-current-emphasis);
+        background-color: var(--uui-color-current-standalone);
       }
       :host([disabled]) #button::before {
         background-color: var(--uui-color-disabled-standalone);
@@ -228,7 +229,7 @@ export class UUITabElement extends ActiveMixin(LabelMixin('', LitElement)) {
       }
 
       :host([orientation='vertical']) slot.label {
-        text-align: left;
+        text-align: start;
       }
     `,
   ];

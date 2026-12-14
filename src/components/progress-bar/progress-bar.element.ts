@@ -115,7 +115,7 @@ export class UUIProgressBarElement extends LabelMixin('label', LitElement) {
       #bar {
         position: relative;
         transition: width 250ms ease;
-        background: var(--uui-color-default);
+        background: var(--uui-color-default-standalone);
         height: 100%;
         border-radius: 2px;
         width: 0%;
@@ -133,8 +133,8 @@ export class UUIProgressBarElement extends LabelMixin('label', LitElement) {
         inset: 0;
         background: linear-gradient(
           -90deg,
-          var(--uui-color-default) 0%,
-          var(--uui-color-default) 25%,
+          var(--uui-color-default-standalone) 0%,
+          var(--uui-color-default-standalone) 25%,
           transparent 100%
         );
         transform: scaleX(0.4);
@@ -142,11 +142,11 @@ export class UUIProgressBarElement extends LabelMixin('label', LitElement) {
       }
 
       :host([status='finished']:not([indeterminate])) #bar {
-        background: var(--uui-color-positive);
+        background: var(--uui-color-positive-standalone);
       }
 
       :host([status='error']:not([indeterminate])) #bar {
-        background: var(--uui-color-invalid);
+        background: var(--uui-color-invalid-standalone);
       }
 
       @media (prefers-reduced-motion) {

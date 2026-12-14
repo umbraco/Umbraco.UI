@@ -187,7 +187,7 @@ export class UUIRadioElement extends LitElement {
         background-color: var(--uui-color-surface);
         border: 1px solid var(--uui-color-border-standalone);
         border-radius: 100%;
-        margin-right: calc(var(--uui-size-2) * 2);
+        margin-inline-end: calc(var(--uui-size-2) * 2);
         position: relative;
         flex: 0 0 var(--uui-radio-button-size);
         transition: border-color 120ms;
@@ -197,7 +197,7 @@ export class UUIRadioElement extends LitElement {
         content: '';
         width: calc(var(--uui-radio-button-size) / 2);
         height: calc(var(--uui-radio-button-size) / 2);
-        background-color: var(--uui-color-selected);
+        background-color: var(--uui-color-selected-standalone);
         opacity: 0.5;
         border-radius: 100%;
         position: absolute;
@@ -238,7 +238,7 @@ export class UUIRadioElement extends LitElement {
       }
 
       input:checked ~ #button {
-        border-color: var(--uui-color-selected);
+        border-color: var(--uui-color-selected-standalone);
       }
       input:checked ~ #button::after {
         opacity: 1 !important;

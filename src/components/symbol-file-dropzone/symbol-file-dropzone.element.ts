@@ -36,7 +36,7 @@ export class UUISymbolFileDropzoneElement extends LitElement {
       }
 
       #upload-icon {
-        fill: var(--uui-color-default);
+        fill: var(--uui-color-default-standalone);
         width: 100px;
         transition: fill 0.3s ease;
         position: relative;
@@ -44,7 +44,7 @@ export class UUISymbolFileDropzoneElement extends LitElement {
       }
 
       :host([error]) #upload-icon {
-        fill: var(--uui-color-invalid);
+        fill: var(--uui-color-invalid-standalone);
       }
     `,
   ];

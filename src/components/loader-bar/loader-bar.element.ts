@@ -68,7 +68,7 @@ export class UUILoaderBarElement extends LitElement {
         height: 2px;
         border-radius: 1px;
         overflow: hidden;
-        color: var(--uui-color-default);
+        color: var(--uui-color-default-standalone);
       }
 
       #bar,

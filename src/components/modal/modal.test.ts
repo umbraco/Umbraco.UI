@@ -1,6 +1,7 @@
 import './modal.js';
 import { html } from 'lit';
 import { render } from 'vitest-browser-lit';
+import { userEvent } from 'vitest/browser';
 
 import { axeRun } from '../../internal/test/a11y.js';
 import { oneEvent } from '../../internal/test/index.js';
@@ -55,6 +56,97 @@ describe('UUIModalDialogElement', () => {
 
   it('passes the a11y audit', async () => {
     expect(await axeRun(element)).toHaveNoViolations();
+  });
+
+  describe('closable', () => {
+    let dialog: HTMLDialogElement;
+
+    beforeEach(() => {
+      dialog = element.shadowRoot!.querySelector('dialog')!;
+    });
+
+    it('is closable by default', () => {
+      expect(element.closable).toBe(true);
+    });
+
+    it('closes on Escape', async () => {
+      const listener = oneEvent(element, UUIModalCloseEndEvent);
+      await userEvent.keyboard('{Escape}');
+      await listener;
+
+      expect(element.isOpen).toBe(false);
+      expect(dialog.open).toBe(false);
+    });
+
+    it('stays open on repeated Escape when not closable', async () => {
+      element.closable = false;
+      await element.updateComplete;
+
+      await userEvent.keyboard('{Escape}');
+      await userEvent.keyboard('{Escape}');
+
+      expect(element.isOpen).toBe(true);
+      expect(dialog.open).toBe(true);
+    });
+
+    it('closes on Escape again once closable is restored', async () => {
+      element.closable = false;
+      await element.updateComplete;
+      await userEvent.keyboard('{Escape}');
+      element.closable = true;
+      await element.updateComplete;
+
+      const listener = oneEvent(element, UUIModalCloseEndEvent);
+      await userEvent.keyboard('{Escape}');
+      await listener;
+
+      expect(dialog.open).toBe(false);
+    });
+
+    it('stays open on repeated Escape from a field that stops keydown propagation', async () => {
+      element.closable = false;
+      await element.updateComplete;
+      const input = document.createElement('input');
+      input.addEventListener('keydown', e => e.stopImmediatePropagation());
+      element.append(input);
+      input.focus();
+
+      await userEvent.keyboard('{Escape}');
+      await userEvent.keyboard('{Escape}');
+
+      expect(dialog.open).toBe(true);
+    });
+
+    it('lets Escape close a popover inside it when not closable', async () => {
+      element.closable = false;
+      await element.updateComplete;
+      const popover = document.createElement('div');
+      popover.popover = 'auto';
+      const button = document.createElement('button');
+      button.textContent = 'Inside';
+      popover.append(button);
+      element.append(popover);
+      popover.showPopover();
+      button.focus();
+
+      await userEvent.keyboard('{Escape}');
+
+      await expect.poll(() => popover.matches(':popover-open')).toBe(false);
+      await userEvent.keyboard('{Escape}');
+      expect(dialog.open).toBe(true);
+    });
+
+    it('closes programmatically when not closable', async () => {
+      element.closable = false;
+      await element.updateComplete;
+
+      const listener = oneEvent(element, UUIModalCloseEndEvent);
+      element.close();
+      await listener;
+
+      expect(element.isOpen).toBe(false);
+      expect(dialog.open).toBe(false);
+    });
   });
 });
 

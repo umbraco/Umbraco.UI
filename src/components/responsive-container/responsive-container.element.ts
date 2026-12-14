@@ -331,11 +331,17 @@ export class UUIResponsiveContainerElement extends LitElement {
 
       :host([collapse='end']) #more-button,
       :host(:not([collapse])) #more-button {
-        margin-left: var(--uui-responsive-container-gap, var(--uui-size-3));
+        margin-inline-start: var(
+          --uui-responsive-container-gap,
+          var(--uui-size-3)
+        );
       }
 
       :host([collapse='start']) #more-button {
-        margin-right: var(--uui-responsive-container-gap, var(--uui-size-3));
+        margin-inline-end: var(
+          --uui-responsive-container-gap,
+          var(--uui-size-3)
+        );
       }
 
       #dropdown-container {

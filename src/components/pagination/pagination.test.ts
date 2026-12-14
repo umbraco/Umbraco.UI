@@ -180,6 +180,34 @@ describe('UUIPaginationElement', () => {
     expect(previousNavButton().hasAttribute('disabled')).toBe(true);
   });
 
+  it('keeps the current page when it is set before the total', async () => {
+    element = render(html`
+      <uui-pagination .current=${120} .total=${150}></uui-pagination>
+    `).container.querySelector('uui-pagination')!;
+
+    await element.updateComplete;
+
+    expect(element.current).toBe(120);
+    expect(pageButton(120)?.classList.contains('active')).toBe(true);
+  });
+
+  it('does not go past the last page', async () => {
+    element.current = 30;
+    await element.updateComplete;
+
+    element.goToNextPage();
+    await element.updateComplete;
+
+    expect(element.current).toBe(30);
+  });
+
+  it('does not go before the first page', async () => {
+    element.goToPreviousPage();
+    await element.updateComplete;
+
+    expect(element.current).toBe(1);
+  });
+
   it('shows the dots when more pages than visible', async () => {
     element = render(html`
       <uui-pagination .total=${30}></uui-pagination>

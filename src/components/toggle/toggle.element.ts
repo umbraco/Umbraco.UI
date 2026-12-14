@@ -22,6 +22,8 @@ import { css, html } from 'lit';
  *  @cssprop --uui-toggle-background-color-hover - Set the toggle background color when hovered
  *  @cssprop --uui-toggle-border-color-focus - Set the toggle background color when focused
  *  @cssprop --uui-toggle-background-color-focus - Set the toggle background color when focused
+ *  @cssprop --uui-toggle-background-color-readonly - Set the toggle background color when readonly
+ *  @cssprop --uui-toggle-border-color-readonly - Set the toggle border color when readonly
  *  @slot - for label content, shown instead of the `label` text
  *  @extends UUIBooleanInputElement
  */
@@ -130,14 +132,14 @@ export class UUIToggleElement extends UUIBooleanInputElement {
       }
 
       #icon-checked {
-        margin-left: -0.45em;
-        left: calc((var(--uui-toggle-size) + 1px) * 0.5);
+        margin-inline-start: -0.45em;
+        inset-inline-start: calc((var(--uui-toggle-size) + 1px) * 0.5);
         color: var(--uui-color-interactive);
       }
 
       #icon-unchecked {
-        margin-right: -0.5em;
-        right: calc((var(--uui-toggle-size) + 1px) * 0.5);
+        margin-inline-end: -0.5em;
+        inset-inline-end: calc((var(--uui-toggle-size) + 1px) * 0.5);
         color: var(--uui-color-interactive);
       }
 
@@ -149,7 +151,7 @@ export class UUIToggleElement extends UUIBooleanInputElement {
         content: '';
         position: absolute;
         top: 1px;
-        left: 1px;
+        inset-inline-start: 1px;
         width: calc(var(--uui-toggle-size) - 2px);
         height: calc(var(--uui-toggle-size) - 2px);
         border-radius: 100px;
@@ -158,14 +160,17 @@ export class UUIToggleElement extends UUIBooleanInputElement {
         box-sizing: border-box;
         transition:
           width 120ms ease,
-          left 120ms ease,
+          inset-inline-start 120ms ease,
           transform 120ms ease,
           background-color 120ms;
       }
 
       input:checked ~ #toggle::after {
-        left: calc(100% - 2px);
+        inset-inline-start: calc(100% - 2px);
         transform: translateX(-100%);
+      }
+      :host(:dir(rtl)) input:checked ~ #toggle::after {
+        transform: translateX(100%);
       }
 
       input:focus-visible ~ #toggle {
@@ -176,6 +181,22 @@ export class UUIToggleElement extends UUIBooleanInputElement {
       :host(:not([disabled], [readonly])) label:active #toggle::after {
         /** Stretch when mouse down */
         width: calc(1.06 * var(--uui-toggle-size));
+      }
+
+      :host([readonly]) #toggle,
+      :host([readonly]) input:checked ~ #toggle {
+        /* Outlined, as the editable track already uses the read-only fill in the dark theme */
+        background-color: var(
+          --uui-toggle-background-color-readonly,
+          transparent
+        );
+        border-color: var(
+          --uui-toggle-border-color-readonly,
+          var(--uui-color-disabled-standalone)
+        );
+      }
+      :host([readonly]) input:checked ~ #toggle #icon-checked {
+        color: var(--uui-color-selected-standalone);
       }
 
       :host([disabled]) #toggle {

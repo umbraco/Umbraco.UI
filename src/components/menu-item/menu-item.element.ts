@@ -443,7 +443,10 @@ export class UUIMenuItemElement extends SelectOnlyMixin(
         content: '';
         inset: 1px;
         border: 2px solid
-          var(--uui-menu-item-border-color-highlight, var(--uui-color-selected));
+          var(
+            --uui-menu-item-border-color-highlight,
+            var(--uui-color-selected-standalone)
+          );
         opacity: 0;
       }
 
@@ -457,7 +460,10 @@ export class UUIMenuItemElement extends SelectOnlyMixin(
         inset-block: 1px;
         inset-inline: 1px 0;
         border: 2px solid
-          var(--uui-menu-item-border-color-highlight, var(--uui-color-selected));
+          var(
+            --uui-menu-item-border-color-highlight,
+            var(--uui-color-selected-standalone)
+          );
         border-inline-end: none;
       }
 

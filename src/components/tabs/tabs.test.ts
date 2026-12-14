@@ -118,3 +118,165 @@ describe('UuiTab', () => {
     expect(await axeRun(tabs[0])).toHaveNoViolations();
   });
 });
+
+describe('UUITabGroup text direction', () => {
+  const dividerSides = async (dir: string) => {
+    const group = render(
+      html`<div dir=${dir}>
+        <uui-tab-group style="--uui-tab-divider: rgb(255, 0, 0)">
+          <uui-tab label="One">One</uui-tab>
+          <uui-tab label="Two">Two</uui-tab>
+        </uui-tab-group>
+      </div>`,
+    ).container.querySelector('uui-tab-group')!;
+    await group.updateComplete;
+    const style = getComputedStyle(group.querySelector('uui-tab')!);
+    return { left: style.borderLeftWidth, right: style.borderRightWidth };
+  };
+
+  it('puts the divider on the inline end of a tab', async () => {
+    expect(await dividerSides('ltr')).toEqual({ left: '0px', right: '1px' });
+    expect(await dividerSides('rtl')).toEqual({ left: '1px', right: '0px' });
+  });
+});
+
+describe('UuiTabGroup with active set from code', () => {
+  let group: UUITabGroupElement;
+  let tabs: UUITabElement[];
+
+  const copies = () =>
+    Array.from(
+      group.shadowRoot!.querySelectorAll<UUITabElement>(
+        '#hidden-tabs-container uui-tab',
+      ),
+    );
+  const lastCopy = () => copies().at(-1)!;
+  const moreButtonHighlighted = () =>
+    group
+      .shadowRoot!.querySelector('#more-button')!
+      .classList.contains('active-inside');
+  const ariaSelected = (tab: UUITabElement) =>
+    tab.shadowRoot!.querySelector('#button')!.getAttribute('aria-selected');
+
+  let rerender: (template: unknown) => void;
+
+  const template = (activeIndex: number) => html`
+    <div style="width: 400px">
+      <uui-tab-group>
+        ${Array.from(
+          { length: 10 },
+          (_, i) =>
+            html`<uui-tab label="Tab${i + 1}" ?active=${i === activeIndex}
+              >Tab number ${i + 1}</uui-tab
+            >`,
+        )}
+      </uui-tab-group>
+    </div>
+  `;
+
+  beforeEach(async () => {
+    const result = render(template(0));
+    rerender = result.rerender;
+    group = result.container.querySelector('uui-tab-group')!;
+    tabs = Array.from(group.querySelectorAll('uui-tab'));
+    await vi.waitFor(() => expect(lastCopy()?.label).toBe('Tab10'));
+    // Let the first layout settle, so a late re-clone cannot hide the bug
+    await new Promise(r =>
+      requestAnimationFrame(() => requestAnimationFrame(r)),
+    );
+  });
+
+  it('highlights the copy and the More button when a collapsed tab is made active', async () => {
+    expect(moreButtonHighlighted()).toBe(false);
+
+    tabs[0].active = false;
+    tabs[9].active = true;
+
+    await vi.waitFor(() => {
+      expect(lastCopy().active).toBe(true);
+      expect(ariaSelected(lastCopy())).toBe('true');
+      expect(moreButtonHighlighted()).toBe(true);
+    });
+  });
+
+  it('clears the copy and the More button when active moves to a visible tab', async () => {
+    lastCopy().click();
+    await vi.waitFor(() => {
+      expect(tabs[9].active).toBe(true);
+      expect(lastCopy().active).toBe(true);
+      expect(moreButtonHighlighted()).toBe(true);
+    });
+
+    tabs[9].active = false;
+    tabs[0].active = true;
+
+    await vi.waitFor(() => {
+      expect(lastCopy().active).toBe(false);
+      expect(ariaSelected(lastCopy())).toBe('false');
+      expect(moreButtonHighlighted()).toBe(false);
+    });
+  });
+
+  it('follows an active binding in a template', async () => {
+    rerender(template(9));
+
+    await vi.waitFor(() => {
+      expect(tabs[9].active).toBe(true);
+      expect(lastCopy().active).toBe(true);
+      expect(ariaSelected(lastCopy())).toBe('true');
+      expect(moreButtonHighlighted()).toBe(true);
+    });
+
+    rerender(template(0));
+
+    await vi.waitFor(() => {
+      expect(tabs[0].active).toBe(true);
+      expect(lastCopy().active).toBe(false);
+      expect(ariaSelected(lastCopy())).toBe('false');
+      expect(moreButtonHighlighted()).toBe(false);
+    });
+  });
+
+  describe('after the group is moved', () => {
+    beforeEach(async () => {
+      const target = document.createElement('div');
+      target.style.width = '400px';
+      group.parentElement!.after(target);
+      target.append(group);
+      // Let the copies be rebuilt, so only the active observer can update them
+      await new Promise(r =>
+        requestAnimationFrame(() => requestAnimationFrame(r)),
+      );
+    });
+
+    it('selects a clicked tab', async () => {
+      tabs[1].click();
+
+      await vi.waitFor(() => {
+        expect(tabs[1].active).toBe(true);
+        expect(tabs[0].active).toBe(false);
+      });
+    });
+
+    it('selects the original when a copy is clicked', async () => {
+      lastCopy().click();
+
+      await vi.waitFor(() => {
+        expect(tabs[9].active).toBe(true);
+        expect(tabs[0].active).toBe(false);
+        expect(lastCopy().active).toBe(true);
+        expect(moreButtonHighlighted()).toBe(true);
+      });
+    });
+
+    it('follows active set from code on a collapsed tab', async () => {
+      tabs[0].active = false;
+      tabs[9].active = true;
+
+      await vi.waitFor(() => {
+        expect(lastCopy().active).toBe(true);
+        expect(moreButtonHighlighted()).toBe(true);
+      });
+    });
+  });
+});

@@ -139,3 +139,41 @@ describe('UUICardBlockTypeElement', () => {
     });
   });
 });
+
+describe('UUICardBlockType text direction', () => {
+  const insets = async (dir: string) => {
+    const card = render(
+      html`<div
+        dir=${dir}
+        style="--uui-size-4: 12px; --uui-size-5: 15px; --uui-size-6: 18px; --uui-size-space-3: 9px; --uui-size-space-4: 12px; width:300px">
+        <uui-card-block-type name="Name">
+          <span
+            slot="tag"
+            style="display:inline-block;width:40px;height:20px"></span>
+          <span
+            slot="actions"
+            style="display:inline-block;width:40px;height:20px"></span>
+        </uui-card-block-type>
+      </div>`,
+    ).container.querySelector('uui-card-block-type')!;
+    await card.updateComplete;
+    const host = card.getBoundingClientRect();
+    const fromEnd = (slot: string) => {
+      const rect = card
+        .querySelector(`[slot="${slot}"]`)!
+        .getBoundingClientRect();
+      return dir === 'rtl' ? rect.left - host.left : host.right - rect.right;
+    };
+    return {
+      tag: fromEnd('tag'),
+      actions: fromEnd('actions'),
+    };
+  };
+
+  it('places the tag and actions at the inline end', async () => {
+    const ltr = await insets('ltr');
+    const rtl = await insets('rtl');
+    expect(rtl.tag).toBeCloseTo(ltr.tag, 1);
+    expect(rtl.actions).toBeCloseTo(ltr.actions, 1);
+  });
+});

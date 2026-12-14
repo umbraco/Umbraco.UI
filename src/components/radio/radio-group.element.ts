@@ -323,7 +323,7 @@ export class UUIRadioGroupElement extends UUIFormControlWithBasicsMixin(
     css`
       :host {
         display: inline-block;
-        padding-right: 3px;
+        padding-inline-end: 3px;
         border: 1px solid transparent;
         border-radius: var(--uui-border-radius);
       }

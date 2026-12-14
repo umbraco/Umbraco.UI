@@ -1,7 +1,7 @@
 {
   "$schema": "node_modules/@lerna-lite/cli/schemas/lerna-schema.json",
   "packages": ["."],
-  "version": "2.2.1",
+  "version": "2.3.0",
   "preid": "rc",
   "preDistTag": "prerelease",
   "exact": true,

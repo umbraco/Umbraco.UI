@@ -3,6 +3,51 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [2.3.0](https://github.com/umbraco/Umbraco.UI/compare/v2.2.1...v2.3.0) (2026-12-14)
+
+### Bug Fixes
+
+- **action-bar:** round and pad the outer ends in right-to-left layouts ([29746e4](https://github.com/umbraco/Umbraco.UI/commit/29746e43a9dfc9ea78e03b42e987c9dab981fe8d))
+- **avatar-group:** space the overflow count from the avatars in right-to-left layouts ([4726aa7](https://github.com/umbraco/Umbraco.UI/commit/4726aa7f9f72c3a98550ec0681435ea66abf0f82))
+- **box:** push the header actions to the inline end ([f5c1caf](https://github.com/umbraco/Umbraco.UI/commit/f5c1caf32b45179e02d89c95c0e54f32b7ca3ffa))
+- **breadcrumbs:** space the collapsed separator in right-to-left layouts ([8946ae1](https://github.com/umbraco/Umbraco.UI/commit/8946ae1858dfa68085f9a079bb7334ab10169d2d))
+- **button-group:** round the outer corners and merge borders in right-to-left layouts ([#1573](https://github.com/umbraco/Umbraco.UI/issues/1573)) ([1d07ec8](https://github.com/umbraco/Umbraco.UI/commit/1d07ec8ef1b4ea115c9723bff6723d80a8f57e41))
+- **button:** show a hover background on the default look ([5931f71](https://github.com/umbraco/Umbraco.UI/commit/5931f71c2f96e1c5d18869e606436a11d14368d3)), closes [#1516](https://github.com/umbraco/Umbraco.UI/issues/1516)
+- **card:** place the select checkbox, tag and actions by text direction ([f29ca27](https://github.com/umbraco/Umbraco.UI/commit/f29ca2790add03679283545ca05eece2da6e9007))
+- **color-picker:** space the preview and input buttons in right-to-left layouts ([bbb1e4c](https://github.com/umbraco/Umbraco.UI/commit/bbb1e4cb31cae7d1d91deb2421cbd5f2edd619cc))
+- **color-swatch:** align the label to the inline start ([e9578dd](https://github.com/umbraco/Umbraco.UI/commit/e9578ddb71009811af5c68dbee4546c673ed2cc1))
+- **combobox-list:** leave Home and End to the text field ([ac39b3a](https://github.com/umbraco/Umbraco.UI/commit/ac39b3a21b826265b5927fd50a89aaf3cabf6e4a))
+- **combobox-list:** place the option checkbox at the inline start ([5423463](https://github.com/umbraco/Umbraco.UI/commit/54234637029b3dcf142a4800c706e72923f702f3))
+- **combobox:** pad the expand symbol on the inline end ([b6f4907](https://github.com/umbraco/Umbraco.UI/commit/b6f49073b9c92f2d6dafcbda6519eac04955dfa1))
+- **file-preview:** place the actions at the inline end ([8b99901](https://github.com/umbraco/Umbraco.UI/commit/8b9990106cedab3aff937e7222ccc6b059dad0be))
+- **input-password:** pull the show-password button in on the inline start ([a704da8](https://github.com/umbraco/Umbraco.UI/commit/a704da8688ef9847b97627cd11252d8cd8337c27))
+- **input:** keep a partly typed date while the value is incomplete ([36f22f9](https://github.com/umbraco/Umbraco.UI/commit/36f22f9d166672519ebaed5b00e7a91358e62a1d)), closes [#1464](https://github.com/umbraco/Umbraco.UI/issues/1464)
+- keep pagination on current page no matter the timing ([#1574](https://github.com/umbraco/Umbraco.UI/issues/1574)) ([5ed7e61](https://github.com/umbraco/Umbraco.UI/commit/5ed7e6174cfc9496ce627c39a6009275cd5eb5bf))
+- **popover-container:** make start and end placements follow the text direction ([80ca0d2](https://github.com/umbraco/Umbraco.UI/commit/80ca0d206f6f5624ba17724ff6726ffb623915c4))
+- **radio:** space the label from the radio in right-to-left layouts ([3bcf296](https://github.com/umbraco/Umbraco.UI/commit/3bcf296934e6f802d30e54bf6b5f7d55813e1bb7))
+- **range-slider:** mirror the range and pointer handling in right-to-left layouts ([becd3cc](https://github.com/umbraco/Umbraco.UI/commit/becd3ccce1630ec0138659b630c63b96e46e16d4))
+- **ref-node:** keep actions inside a readonly ref node with a long name ([#1560](https://github.com/umbraco/Umbraco.UI/issues/1560)) ([7063f0d](https://github.com/umbraco/Umbraco.UI/commit/7063f0db3e2ccb4dc64a5f4f702548dcdd619064)), closes [#1415](https://github.com/umbraco/Umbraco.UI/issues/1415)
+- **ref-node:** mirror the icon, tag and action spacing in right-to-left layouts ([ee84313](https://github.com/umbraco/Umbraco.UI/commit/ee84313a24431b3b21830351929dec97b1f560e0))
+- **responsive-container:** space the more button from the items in right-to-left layouts ([c3b5eeb](https://github.com/umbraco/Umbraco.UI/commit/c3b5eeb83c2b4d71a6caa50d3d261f115bfef408))
+- **slider:** keep undrawn steps out of the DOM ([c140435](https://github.com/umbraco/Umbraco.UI/commit/c140435c124ff2ede4aad37b632e91c93e1a6fec)), closes [#1358](https://github.com/umbraco/Umbraco.UI/issues/1358)
+- **slider:** mirror the thumb and step values in right-to-left layouts ([6432137](https://github.com/umbraco/Umbraco.UI/commit/64321376f5d1d1b1512977947019d991b95fda4b))
+- **styles:** indent .uui-text lists on the inline start ([3b58091](https://github.com/umbraco/Umbraco.UI/commit/3b58091e59e1b55896928966d34c2f954238aedf))
+- **tab-group:** keep the More dropdown in step with active set from code ([aa55684](https://github.com/umbraco/Umbraco.UI/commit/aa5568448d1922ddfff44335b9e83f2f8bd234e6))
+- **tab-group:** set tabs up again when the group is moved ([a4ab333](https://github.com/umbraco/Umbraco.UI/commit/a4ab333e073df574d3397364025e59347c9c15bf))
+- **tab:** set aria-selected on the active tab ([c437b37](https://github.com/umbraco/Umbraco.UI/commit/c437b372bb526e673d32ab1974c300c12eac6615))
+- **tabs:** put the divider and the vertical indicator on the logical side ([e555748](https://github.com/umbraco/Umbraco.UI/commit/e5557486d8e9d761edc7416d7dc63dfc1bcd9ebe))
+- **theme:** keep hover and fill states readable in the dark theme ([bd51451](https://github.com/umbraco/Umbraco.UI/commit/bd51451ff222db4f40750ef4537fde8f33977891))
+- **theme:** keep white text on dark theme fills and draw on-surface colours with -standalone ([46ecefc](https://github.com/umbraco/Umbraco.UI/commit/46ecefc6f364f811afd3feaf3f5b72de547ae6cf))
+- **theme:** meet WCAG AA contrast with the dark theme colour tokens ([2392e4f](https://github.com/umbraco/Umbraco.UI/commit/2392e4f38c69f4fad03615b2224f2a657fe1e9d3))
+- **toast-notification-layout:** place the actions at the inline end ([22b0eea](https://github.com/umbraco/Umbraco.UI/commit/22b0eea2240d346fe7b0d77996396181abad2e57))
+- **toggle:** mirror the switch in right-to-left layouts ([c7341e7](https://github.com/umbraco/Umbraco.UI/commit/c7341e753db9975746b01bab71e0f4e07f6bb90d))
+- **toggle:** show a read-only toggle as outlined ([39e146c](https://github.com/umbraco/Umbraco.UI/commit/39e146c8ab6cf761e2575d283a7fcf0e28d27341)), closes [#1528](https://github.com/umbraco/Umbraco.UI/issues/1528)
+
+### Features
+
+- **modal:** add closable to keep a modal open on Escape (closes [#1292](https://github.com/umbraco/Umbraco.UI/issues/1292)) ([#1592](https://github.com/umbraco/Umbraco.UI/issues/1592)) ([49bc2b5](https://github.com/umbraco/Umbraco.UI/commit/49bc2b57dcac07941c19337262200ad655d5c1f0))
+- **select:** select the option matching value ([#1141](https://github.com/umbraco/Umbraco.UI/issues/1141)) ([4a6d0ad](https://github.com/umbraco/Umbraco.UI/commit/4a6d0ad6ffb4306d271edaaf35f42d717e573e0c)), closes [AB#53701](https://github.com/umbraco/Umbraco.UI/issues/53701)
+
 ## [2.2.1](https://github.com/umbraco/Umbraco.UI/compare/v2.2.0...v2.2.1) (2026-11-20)
 
 ### Bug Fixes

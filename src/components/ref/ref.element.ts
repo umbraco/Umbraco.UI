@@ -83,7 +83,7 @@ export class UUIRefElement extends SelectOnlyMixin(
       }
 
       :host([error]) {
-        border: 1px solid var(--uui-color-invalid);
+        border: 1px solid var(--uui-color-invalid-standalone);
       }
 
       :host([standalone]) {
@@ -110,11 +110,11 @@ export class UUIRefElement extends SelectOnlyMixin(
         width: 100%;
         height: 100%;
         box-sizing: border-box;
-        border: 2px solid var(--uui-color-selected);
+        border: 2px solid var(--uui-color-selected-standalone);
         border-radius: calc(var(--uui-border-radius) + 2px);
         box-shadow:
-          0 0 4px 0 var(--uui-color-selected),
-          inset 0 0 2px 0 var(--uui-color-selected);
+          0 0 4px 0 var(--uui-color-selected-standalone),
+          inset 0 0 2px 0 var(--uui-color-selected-standalone);
       }
       :host([selected]) #select-border {
         opacity: 1;
@@ -173,7 +173,7 @@ export class UUIRefElement extends SelectOnlyMixin(
         border: 0;
         padding: 0;
         background-color: transparent;
-        text-align: left;
+        text-align: start;
         color: var(--uui-color-text);
       }
       a {
@@ -194,17 +194,17 @@ export class UUIRefElement extends SelectOnlyMixin(
       }
 
       slot[name='actions']::slotted(*:first-child) {
-        margin-right: var(--uui-size-2);
+        margin-inline-end: var(--uui-size-2);
       }
       slot[name='actions'] {
         display: flex;
         align-items: center;
       }
       #tag-container::slotted(*) {
-        margin-left: calc(var(--uui-size-1));
+        margin-inline-start: calc(var(--uui-size-1));
       }
       #actions-container::slotted(*:first-child) {
-        margin-left: calc(var(--uui-size-2));
+        margin-inline-start: calc(var(--uui-size-2));
       }
       #actions-container {
         opacity: 0;

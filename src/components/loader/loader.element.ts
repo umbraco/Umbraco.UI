@@ -15,7 +15,7 @@ export class UUILoaderElement extends LitElement {
   static override readonly styles = [
     css`
       :host {
-        color: var(--uui-color-default);
+        color: var(--uui-color-default-standalone);
       }
 
       div {

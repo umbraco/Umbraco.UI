@@ -138,6 +138,18 @@ describe('UuiSlider', () => {
         );
         expect(stepValues()).toEqual(['0', '21']);
       });
+
+      it('adds no track markup for steps that are too dense to draw', async () => {
+        const trackNodes = () =>
+          element.shadowRoot!.querySelector('#track svg')!.childNodes.length;
+        element.max = 100;
+        await element.updateComplete;
+        expect(element.shadowRoot!.querySelector('.track-step')).toBeNull();
+        const nodesFor101Steps = trackNodes();
+        element.step = 0.01;
+        await element.updateComplete;
+        expect(trackNodes()).toBe(nodesFor101Steps);
+      });
     });
 
     it('shows the value without hovering', () => {
@@ -303,5 +315,46 @@ describe('UuiSlider in Form', () => {
       expect(event.type).toBe('submit');
       expect(event!.target).toBe(formElement);
     });
+  });
+});
+
+describe('UuiSlider text direction', () => {
+  const measure = async (dir: string) => {
+    const slider = render(
+      html`<div dir=${dir} style="width: 300px">
+        <uui-slider label="Slider" min="0" max="10" value="2"></uui-slider>
+      </div>`,
+    ).container.querySelector('uui-slider')!;
+    await vi.waitFor(() =>
+      expect(
+        slider.shadowRoot!.querySelectorAll('#step-values > span').length,
+      ).toBe(11),
+    );
+    const host = slider.getBoundingClientRect();
+    const fromStart = (part: Element) => {
+      const rect = part.getBoundingClientRect();
+      const centre = rect.left + rect.width / 2;
+      return dir === 'rtl' ? host.right - centre : centre - host.left;
+    };
+    return {
+      thumb: fromStart(slider.shadowRoot!.querySelector('#thumb')!),
+      steps: Array.from(
+        slider.shadowRoot!.querySelectorAll('#step-values > span > span'),
+        fromStart,
+      ),
+    };
+  };
+
+  it('places the thumb from the inline start, like the native input', async () => {
+    const ltr = await measure('ltr');
+    const rtl = await measure('rtl');
+    expect(rtl.thumb).toBeCloseTo(ltr.thumb, 1);
+  });
+
+  it('centres the step values on their steps', async () => {
+    const ltr = await measure('ltr');
+    const rtl = await measure('rtl');
+    expect(rtl.steps.length).toBe(11);
+    rtl.steps.forEach((step, i) => expect(step).toBeCloseTo(ltr.steps[i], 1));
   });
 });

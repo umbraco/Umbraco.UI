@@ -21,6 +21,15 @@ export class UUIModalElement extends LitElement {
   @property({ type: Number, reflect: true, attribute: 'unique-index' })
   uniqueIndex = 0;
 
+  /**
+   * Whether the user can dismiss the modal with a close request, such as pressing Escape.
+   * `close()` and `forceClose()` close the modal either way.
+   * @attr
+   * @default true
+   */
+  @property({ type: Boolean })
+  closable = true;
+
   private _transitionDuration = 250;
 
   @property({ type: Number, attribute: 'transition-duration' })
@@ -42,6 +51,17 @@ export class UUIModalElement extends LitElement {
 
     if (!this.isClosing) {
       this.open();
+    }
+  }
+
+  protected updated(
+    _changedProperties: Map<string | number | symbol, unknown>,
+  ): void {
+    super.updated(_changedProperties);
+
+    // `closedby` disables only this dialog's close requests, so Escape still reaches popovers stacked above it.
+    if (_changedProperties.has('closable') && this._dialogElement) {
+      this._dialogElement.closedBy = this.closable ? 'auto' : 'none';
     }
   }
 
@@ -80,8 +100,17 @@ export class UUIModalElement extends LitElement {
   protected _openModal() {
     this.isOpen = true;
     this._dialogElement?.showModal();
-    this._dialogElement?.addEventListener('cancel', this.close);
+    this._dialogElement?.addEventListener('cancel', this.#onCancel);
   }
+
+  // Browsers without `closedby` still fire `cancel` on Escape.
+  readonly #onCancel = (event: Event) => {
+    if (this.closable) {
+      this.close(event);
+    } else {
+      event.preventDefault();
+    }
+  };
 
   public forceClose() {
     this.isClosing = true;

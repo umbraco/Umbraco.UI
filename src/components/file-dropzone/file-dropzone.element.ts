@@ -381,18 +381,18 @@ export class UUIFileDropzoneElement extends LabelMixin('', LitElement) {
         backdrop-filter: blur(2px);
       }
       #dropzone.hover {
-        border-color: var(--uui-color-default);
+        border-color: var(--uui-color-default-standalone);
       }
       #dropzone.hover::before {
         content: '';
         position: absolute;
         inset: 0;
         opacity: 0.2;
-        border-color: var(--uui-color-default);
-        background-color: var(--uui-color-default);
+        border-color: var(--uui-color-default-standalone);
+        background-color: var(--uui-color-default-standalone);
       }
       #symbol {
-        color: var(--uui-color-default);
+        color: var(--uui-color-default-standalone);
         max-width: 100%;
         max-height: 100%;
       }

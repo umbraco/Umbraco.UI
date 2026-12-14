@@ -146,7 +146,7 @@ export class UUIBoxElement extends LitElement {
 
       slot[name='header-actions'] {
         display: block;
-        margin-left: auto;
+        margin-inline-start: auto;
       }
     `,
   ];

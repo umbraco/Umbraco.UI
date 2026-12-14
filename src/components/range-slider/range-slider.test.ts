@@ -439,3 +439,116 @@ describe('UUIRangeSlider in a form', () => {
     });
   });
 });
+
+describe('UUIRangeSlider text direction', () => {
+  const renderIn = async (dir: string) => {
+    const slider = render(
+      html`<div dir=${dir} style="width: 300px">
+        <uui-range-slider
+          label="Range"
+          min="0"
+          max="10"
+          value="1,4"></uui-range-slider>
+      </div>`,
+    ).container.querySelector('uui-range-slider')!;
+    await slider.updateComplete;
+    return slider;
+  };
+
+  const fromStart = (slider: HTMLElement, x: number) => {
+    const host = slider.getBoundingClientRect();
+    return slider.parentElement!.dir === 'rtl' ? host.right - x : x - host.left;
+  };
+
+  const measure = async (dir: string) => {
+    const slider = await renderIn(dir);
+    const root = slider.shadowRoot!;
+    const centre = (part: Element) => {
+      const rect = part.getBoundingClientRect();
+      return fromStart(slider, rect.left + rect.width / 2);
+    };
+    const edges = (part: Element) => {
+      const rect = part.getBoundingClientRect();
+      return [fromStart(slider, rect.left), fromStart(slider, rect.right)].sort(
+        (a, b) => a - b,
+      );
+    };
+    return {
+      fill: edges(root.querySelector('#inner-color-thumb')!),
+      inputs: edges(root.querySelector('.native-wrapper')!),
+      values: Array.from(
+        root.querySelectorAll('.thumb-values > span > span'),
+        centre,
+      ),
+      steps: Array.from(
+        root.querySelectorAll('.step-values > span > span'),
+        centre,
+      ),
+      filled: Array.from(
+        root.querySelectorAll('.track-step.filled'),
+        centre,
+      ).sort((a, b) => a - b),
+    };
+  };
+
+  it('mirrors the selected range, its values and the step values', async () => {
+    const ltr = await measure('ltr');
+    const rtl = await measure('rtl');
+    for (const key of [
+      'fill',
+      'inputs',
+      'values',
+      'steps',
+      'filled',
+    ] as const) {
+      expect(rtl[key].length, key).toBe(ltr[key].length);
+      rtl[key].forEach((value, i) =>
+        expect(value, `${key}[${i}]`).toBeCloseTo(ltr[key][i], 1),
+      );
+    }
+  });
+
+  const pointAt = (slider: HTMLElement, value: number) => {
+    const track = slider
+      .shadowRoot!.querySelector('#inner-track')!
+      .getBoundingClientRect();
+    const offset = (track.width * value) / 10;
+    return slider.parentElement!.dir === 'rtl'
+      ? track.right - offset
+      : track.left + offset;
+  };
+
+  for (const dir of ['ltr', 'rtl']) {
+    it(`moves the nearest thumb to a click on the track in ${dir}`, async () => {
+      const slider = await renderIn(dir);
+      const track = slider.shadowRoot!.querySelector('#inner-track')!;
+      track.dispatchEvent(
+        new MouseEvent('mousedown', {
+          clientX: pointAt(slider, 0),
+          bubbles: true,
+          composed: true,
+        }),
+      );
+      await slider.updateComplete;
+      expect(slider.value).toBe('0,4');
+    });
+
+    it(`drags the selected range towards the inline end in ${dir}`, async () => {
+      const slider = await renderIn(dir);
+      const color = slider.shadowRoot!.querySelector('.color')!;
+      const start = pointAt(slider, 2);
+      color.dispatchEvent(
+        new MouseEvent('mousedown', {
+          clientX: start,
+          bubbles: true,
+          composed: true,
+        }),
+      );
+      const end = dir === 'rtl' ? start - 60 : start + 60;
+      window.dispatchEvent(new MouseEvent('mousemove', { clientX: end }));
+      window.dispatchEvent(new MouseEvent('mouseup', { clientX: end }));
+      await slider.updateComplete;
+      expect(slider.value).toBe('3,6');
+    });
+  }
+});

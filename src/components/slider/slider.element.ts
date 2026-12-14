@@ -293,15 +293,12 @@ export class UUISliderElement extends UUIFormControlWithBasicsMixin(
   }
 
   renderTrackSteps() {
+    // A template per step, even an empty one, leaves nodes in the DOM.
+    if (this._stepWidth < STEP_MIN_WIDTH) return svg``;
     return svg`
-  ${this._steps.map(el => {
-    if (this._stepWidth >= STEP_MIN_WIDTH) {
-      const x = Math.round(
-        TRACK_PADDING + this._stepWidth * this._steps.indexOf(el),
-      );
-      return svg`<circle class="track-step" cx="${x}" cy="50%" r="4.5" />`;
-    }
-    return svg``;
+  ${this._steps.map((_, index) => {
+    const x = Math.round(TRACK_PADDING + this._stepWidth * index);
+    return svg`<circle class="track-step" cx="${x}" cy="50%" r="4.5" />`;
   })}
 `;
   }
@@ -349,7 +346,9 @@ export class UUISliderElement extends UUIFormControlWithBasicsMixin(
         </svg>
 
         <div id="track-inner" aria-hidden="true">
-          <div id="thumb" style=${styleMap({ left: this._sliderPosition })}>
+          <div
+            id="thumb"
+            style=${styleMap({ 'inset-inline-start': this._sliderPosition })}>
             ${this.hideValueLabel
               ? null
               : html`<div id="thumb-label">${this.value}</div>`}
@@ -428,7 +427,7 @@ export class UUISliderElement extends UUIFormControlWithBasicsMixin(
         justify-content: center;
         top: 2px;
         bottom: 0;
-        left: 0;
+        inset-inline-start: 0;
         height: 17px;
         width: 17px;
         margin-left: -8px;
@@ -437,7 +436,7 @@ export class UUISliderElement extends UUIFormControlWithBasicsMixin(
         box-sizing: border-box;
 
         background-color: var(--uui-color-surface);
-        border: 3px solid var(--uui-color-selected);
+        border: 3px solid var(--uui-color-selected-standalone);
       }
       :host([disabled]) #thumb {
         background-color: var(--uui-color-disabled);
@@ -453,7 +452,7 @@ export class UUISliderElement extends UUIFormControlWithBasicsMixin(
         width: 40px;
         margin-left: -20px;
         text-align: center;
-        color: var(--uui-color-selected);
+        color: var(--uui-color-selected-standalone);
       }
 
       #step-values {
@@ -488,6 +487,9 @@ export class UUISliderElement extends UUIFormControlWithBasicsMixin(
         display: inline-block;
         text-align: center;
         font-size: var(--uui-type-small-size);
+      }
+      :host(:dir(rtl)) #step-values > span > span {
+        transform: translateX(50%);
       }
 
       #step-values > span:last-child {
