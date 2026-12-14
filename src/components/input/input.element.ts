@@ -5,6 +5,7 @@ import {
 import { css, html, LitElement } from 'lit';
 import { property, query } from 'lit/decorators.js';
 import { ifDefined } from 'lit/directives/if-defined.js';
+import { live } from 'lit/directives/live.js';
 
 import { UUIInputEvent } from './UUIInputEvent.js';
 
@@ -341,7 +342,7 @@ export class UUIInputElement extends UUIFormControlWithBasicsMixin(
       id="input"
       size=${ifDefined(this.autoWidth ? '1' : undefined)}
       .type=${this.type}
-      .value=${this.value as string}
+      .value=${live(this.value as string)}
       .name=${this.name}
       pattern=${ifDefined(this.pattern)}
       min=${ifDefined(this.min)}

@@ -1,6 +1,7 @@
 import './input.js';
 import { html } from 'lit';
 import { render } from 'vitest-browser-lit';
+import { userEvent } from 'vitest/browser';
 
 import { axeRun } from '../../internal/test/a11y.js';
 import { oneEvent } from '../../internal/test/index.js';
@@ -226,6 +227,29 @@ describe('UuiInputElement', () => {
       element.style.setProperty('--uui-input-min-width', '20px');
       expect(getComputedStyle(input).minWidth).toBe('20px');
     });
+  });
+});
+
+describe('UuiInput typing in a segmented date field', () => {
+  it('keeps a partly typed segment while the value is incomplete', async () => {
+    const element = render(
+      html`<uui-input
+        label="label"
+        type="date"
+        value="2025-12-12"></uui-input>`,
+    ).container.querySelector('uui-input')!;
+    await element.updateComplete;
+    const input = element.shadowRoot!.querySelector('input')!;
+
+    // A leading zero leaves the first segment unfinished, so the native value is empty until the next digit.
+    input.focus();
+    await userEvent.keyboard('0');
+    await element.updateComplete;
+    await userEvent.keyboard('7');
+    await element.updateComplete;
+
+    // The first segment is the month or the day, depending on the browser locale.
+    expect(element.value).toMatch(/^2025-(07-12|12-07)$/);
   });
 });
 
