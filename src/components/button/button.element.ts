@@ -486,7 +486,11 @@ export class UUIButtonElement extends UUIFormControlWithBasicsMixin(
         border-color: var(--uui-button-border-color, transparent);
       }
       :host(:not([disabled]):hover) #button {
-        background-color: var(--uui-button-background-color-hover, transparent);
+        /* A tint of the text color stays visible on any surface. */
+        background-color: var(
+          --uui-button-background-color-hover,
+          color-mix(in srgb, currentColor 8%, transparent)
+        );
         color: var(--uui-button-contrast-hover, var(--color-standalone));
         border-color: var(--uui-button-border-color-hover, transparent);
       }
