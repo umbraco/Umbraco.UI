@@ -1,7 +1,7 @@
 import './button.js';
 import { html } from 'lit';
 import { render } from 'vitest-browser-lit';
-import { page } from 'vitest/browser';
+import { page, userEvent } from 'vitest/browser';
 
 import { axeRun } from '../../internal/test/a11y.js';
 import { oneEvent } from '../../internal/test/index.js';
@@ -328,6 +328,53 @@ describe('UuiButton', () => {
       await element.updateComplete;
       expect(anchorElement.getAttribute('target')).toBe('_blank');
       expect(anchorElement.getAttribute('rel')).toBe('noopener');
+    });
+  });
+
+  describe('hover', () => {
+    const transparent = 'rgba(0, 0, 0, 0)';
+    const background = () =>
+      getComputedStyle(element.shadowRoot!.querySelector('#button')!)
+        .backgroundColor;
+
+    beforeEach(async () => {
+      await userEvent.unhover(element);
+    });
+
+    afterEach(async () => {
+      await userEvent.unhover(element);
+    });
+
+    it('gives the default look a background when hovered', async () => {
+      expect(background()).toBe(transparent);
+      await userEvent.hover(element);
+      await expect.poll(background).not.toBe(transparent);
+    });
+
+    it('lets --uui-button-background-color-hover replace the hover background', async () => {
+      element.style.setProperty(
+        '--uui-button-background-color-hover',
+        'rgb(255, 0, 0)',
+      );
+      await userEvent.hover(element);
+      await expect.poll(background).toBe('rgb(255, 0, 0)');
+    });
+
+    it('leaves a disabled button without a hover background', async () => {
+      element.disabled = true;
+      await element.updateComplete;
+      await userEvent.hover(element);
+      // Outlasts the 60ms background transition.
+      await new Promise(resolve => setTimeout(resolve, 150));
+      expect(background()).toBe(transparent);
+    });
+
+    it('leaves the outline look without a hover background', async () => {
+      element.look = 'outline';
+      await element.updateComplete;
+      await userEvent.hover(element);
+      await new Promise(resolve => setTimeout(resolve, 150));
+      expect(background()).toBe(transparent);
     });
   });
 });
