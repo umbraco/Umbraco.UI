@@ -5,12 +5,14 @@ on:
     branches:
       - main
       - production
+      - v*/dev
   # This is how azure builds staging environments
   pull_request:
     types: [opened, synchronize, reopened, closed]
     branches:
       - main
       - production
+      - v*/dev
 
 env:
   NODE_OPTIONS: --max_old_space_size=16384
@@ -21,10 +23,10 @@ jobs:
     runs-on: ubuntu-latest
     name: Build and Deploy Job
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Use Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
           check-latest: true

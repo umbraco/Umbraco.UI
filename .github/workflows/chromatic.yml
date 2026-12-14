@@ -11,10 +11,7 @@ on:
       - 'package-lock.json'
       - '.github/workflows/chromatic.yml'
       - '.storybook/**'
-      - '!packages/uui/**'
-      - 'packages/*/package.json'
-      - 'packages/*/lib/**'
-      - 'packages/*/assets/**'
+      - 'src/**'
     branches-ignore:
       - 'release/*'
       - 'production'
@@ -40,12 +37,12 @@ jobs:
     runs-on: ubuntu-latest
     # Job steps
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           # pulls all commits (needed for chromatic to find baselines)
           fetch-depth: '0'
       - name: Use Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
           check-latest: true

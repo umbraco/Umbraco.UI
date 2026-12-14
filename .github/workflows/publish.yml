@@ -2,8 +2,8 @@ name: Publish
 
 on:
   push:
-    branches:
-      - production
+    tags:
+      - 'v*.*.*'
 
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
@@ -11,26 +11,22 @@ on:
 env:
   NODE_OPTIONS: --max_old_space_size=16384
 
+permissions:
+  id-token: write # Required for OIDC
+  contents: read
+
 jobs:
   build:
-    # The type of runner that the job will run on
     runs-on: ubuntu-latest
 
-    # Environment variables available to all steps in the job to ensure provenance of the build
-    permissions:
-      contents: read
-      id-token: write
-
-    # Steps represent a sequence of tasks that will be executed as part of the job
     steps:
-      # Checks-out your repository under $GITHUB_WORKSPACE, so your job can access it
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           # pulls all commits (needed for lerna / semantic release to correctly version)
           fetch-depth: '0'
 
       - name: Cache build setup
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: node_modules/.cache
           key: ${{ runner.os }}-cache-${{ github.sha }}
@@ -38,25 +34,15 @@ jobs:
             ${{ runner.os }}-cache-
 
       - name: Use Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
           check-latest: true
           cache: 'npm'
-
-      - run: npm -v
+          registry-url: 'https://registry.npmjs.org'
       - run: npm install
 
-      - name: Authenticate with Registry
-        run: |
-          echo "@umbraco-ui:registry=https://registry.npmjs.org/" > .npmrc
-          echo "registry=https://registry.npmjs.org/" >> .npmrc
-          echo "//registry.npmjs.org/:_authToken=${NPM_TOKEN}" >> .npmrc
-          npm whoami
-        env:
-          NPM_TOKEN: ${{ secrets.UMBRACO_PUBLISH_NPM_TOKEN}}
-
       - name: Publish package
-        run: npm run lerna:publish
+        run: npm run build && npx lerna publish from-package --yes
         env:
-          NPM_TOKEN: ${{ secrets.UMBRACO_PUBLISH_NPM_TOKEN}}
+          NPM_CONFIG_PROVENANCE: true

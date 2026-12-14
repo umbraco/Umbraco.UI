@@ -3,6 +3,434 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [2.2.1](https://github.com/umbraco/Umbraco.UI/compare/v2.2.0...v2.2.1) (2026-11-20)
+
+### Bug Fixes
+
+- **color-picker:** restore the opening value when Escape closes the popover (closes [#1554](https://github.com/umbraco/Umbraco.UI/issues/1554)) ([#1555](https://github.com/umbraco/Umbraco.UI/issues/1555)) ([d129761](https://github.com/umbraco/Umbraco.UI/commit/d1297617f2db16fb2cd162e5f05f937489d244b7))
+- **popover-container:** return focus to the trigger when a popover in a shadow root closes ([#1558](https://github.com/umbraco/Umbraco.UI/issues/1558)) ([0a1e3e2](https://github.com/umbraco/Umbraco.UI/commit/0a1e3e2737dd9526b04b4037826bd1042219f252))
+
+# [2.2.0](https://github.com/umbraco/Umbraco.UI/compare/v2.1.1...v2.2.0) (2026-11-11)
+
+### Bug Fixes
+
+- **breadcrumb:** limit with, remove unnesecary focus color ([#1481](https://github.com/umbraco/Umbraco.UI/issues/1481)) ([430a506](https://github.com/umbraco/Umbraco.UI/commit/430a50656673ab51f4936ced7084a6ddc5f7a182))
+- **color-swatches:** update the selected swatch when value is set programmatically ([cc5ba14](https://github.com/umbraco/Umbraco.UI/commit/cc5ba143236ec74f78f63d1b51b5d82c31d76077))
+- **input:** drop hardcoded 60px min-width on the inner input (closes [#1525](https://github.com/umbraco/Umbraco.UI/issues/1525)) ([#1550](https://github.com/umbraco/Umbraco.UI/issues/1550)) ([331a35b](https://github.com/umbraco/Umbraco.UI/commit/331a35b7bc02ae92aaa5c2f42dd081795441ccb7))
+- mirror menu items, inputs, sidebars and toasts in right-to-left layouts ([#1534](https://github.com/umbraco/Umbraco.UI/issues/1534)) ([e386886](https://github.com/umbraco/Umbraco.UI/commit/e3868860bab0c6ff139c227b4c27381396f79c27))
+- **modal:** stack modal container backdrop above z-indexed content (closes [#1547](https://github.com/umbraco/Umbraco.UI/issues/1547)) ([#1549](https://github.com/umbraco/Umbraco.UI/issues/1549)) ([112e3b7](https://github.com/umbraco/Umbraco.UI/commit/112e3b7ea0883ee7b74a94fa1c32f28ad0644387))
+- **popover-container:** keep the popover next to its target in right-to-left documents ([#1533](https://github.com/umbraco/Umbraco.UI/issues/1533)) ([bf41eea](https://github.com/umbraco/Umbraco.UI/commit/bf41eea2fcc81c89193a31ae5156693af894dcd3))
+- **symbol-drag-handle:** expose label as accessible name of the drag icon ([0e0511a](https://github.com/umbraco/Umbraco.UI/commit/0e0511a7ac5bd04b812d2210bc67db0fc4d439c8))
+
+### Features
+
+- Add aria attributes to progress bar ([#1462](https://github.com/umbraco/Umbraco.UI/issues/1462)) ([884d6bd](https://github.com/umbraco/Umbraco.UI/commit/884d6bdd757b57cd08434d0be20db3149b970227))
+- **sidebar:** prepare modal sidebar element for is reference bar ([e018553](https://github.com/umbraco/Umbraco.UI/commit/e018553409b93dc421a4ce800ed9dd0848c6d4a7))
+
+## [2.1.1](https://github.com/umbraco/Umbraco.UI/compare/v2.1.0...v2.1.1) (2026-10-09)
+
+### Bug Fixes
+
+- **form-control:** don't throw from setValidity for readonly inputs or empty messages ([#1520](https://github.com/umbraco/Umbraco.UI/issues/1520)) ([7e4bc6e](https://github.com/umbraco/Umbraco.UI/commit/7e4bc6eb34aece42768797d388ba4598293bcfb3)), closes [#1519](https://github.com/umbraco/Umbraco.UI/issues/1519)
+- **form-control:** report no validation errors while readonly or disabled ([#1521](https://github.com/umbraco/Umbraco.UI/issues/1521)) ([87b499a](https://github.com/umbraco/Umbraco.UI/commit/87b499aa524fa66039eac975f82a7485c7c865bf))
+- **slider:** show selected values and range limits without hovering ([#1515](https://github.com/umbraco/Umbraco.UI/issues/1515)) ([6e593e3](https://github.com/umbraco/Umbraco.UI/commit/6e593e3c76936aea4675ea282030a4035a424e1a)), closes [#1343](https://github.com/umbraco/Umbraco.UI/issues/1343)
+
+# [2.1.0](https://github.com/umbraco/Umbraco.UI/compare/v2.0.2...v2.1.0) (2026-10-06)
+
+### Bug Fixes
+
+- **color-picker:** keep full HSL precision so entered colours don't drift ([#1482](https://github.com/umbraco/Umbraco.UI/issues/1482)) ([f02598b](https://github.com/umbraco/Umbraco.UI/commit/f02598b86ea82d3a417a9c002935c0a6e2188d49))
+- **combobox:** keep the input append margin off the expand symbol ([2fea80d](https://github.com/umbraco/Umbraco.UI/commit/2fea80d538e4f3283cc282996fde12ea85eeadad))
+- **icon:** remove non-standard :host-context() for cross-browser icon alignment ([e61fdfb](https://github.com/umbraco/Umbraco.UI/commit/e61fdfbefbbce1ed8a4e6212fbc8b3e7253afe13))
+- **menu-item:** expose aria-pressed on selectable items ([#1478](https://github.com/umbraco/Umbraco.UI/issues/1478)) ([e0c9783](https://github.com/umbraco/Umbraco.UI/commit/e0c97836f83f7748485f1c249e4db9a168b67528))
+- **range-slider:** support a minimum gap of zero ([#1488](https://github.com/umbraco/Umbraco.UI/issues/1488)) ([b7a4714](https://github.com/umbraco/Umbraco.UI/commit/b7a47148fefec07498d80ed916468a8f725c816f))
+
+### Features
+
+- **form-control:** align the form control mixin with the Backoffice version ([#1479](https://github.com/umbraco/Umbraco.UI/issues/1479)) ([13f6d92](https://github.com/umbraco/Umbraco.UI/commit/13f6d92753e20473d73c110b08725e942c49eab7))
+
+## [2.0.2](https://github.com/umbraco/Umbraco.UI/compare/v2.0.1...v2.0.2) (2026-07-28)
+
+### Bug Fixes
+
+- **uui-table:** add box-sizing: border-box so width:100% + border doesn't overflow ([d87fa29](https://github.com/umbraco/Umbraco.UI/commit/d87fa29c569427f419c90fc0c573dbdc4696218d))
+
+## [2.0.1](https://github.com/umbraco/Umbraco.UI/compare/v2.0.0...v2.0.1) (2026-07-08)
+
+### Bug Fixes
+
+- **button:** prevent click handler from firing when disabled ([#1417](https://github.com/umbraco/Umbraco.UI/issues/1417)) ([4314074](https://github.com/umbraco/Umbraco.UI/commit/4314074062b348ca207a6354a7d17ade2b67cdfe))
+- **Combobox:** Clear three SonarCloud maintainability smells ([#1422](https://github.com/umbraco/Umbraco.UI/issues/1422)) ([34ca8be](https://github.com/umbraco/Umbraco.UI/commit/34ca8be3eca9a8dde51cfb922087b9bc4d95cb99))
+- Form control mixin: handle late changed value ([#1445](https://github.com/umbraco/Umbraco.UI/issues/1445)) ([609fef1](https://github.com/umbraco/Umbraco.UI/commit/609fef133d59a30d570038936ef877f5da42dcde))
+- **form-control:** restore v1 UUIFormControlMixin name and surface ([#1444](https://github.com/umbraco/Umbraco.UI/issues/1444)) ([c37aeaf](https://github.com/umbraco/Umbraco.UI/commit/c37aeaf378b3f710321f143698698c4e68706c3d)), closes [#1287](https://github.com/umbraco/Umbraco.UI/issues/1287)
+- Prevent long names from pushing action buttons out of view ([#1415](https://github.com/umbraco/Umbraco.UI/issues/1415)) ([e917f2f](https://github.com/umbraco/Umbraco.UI/commit/e917f2f3d02c03bf9daee406576394d355667ac5))
+- resolve SonarCloud script issues (command injection + duplicate branch) ([71342a9](https://github.com/umbraco/Umbraco.UI/commit/71342a94191caac102dec30a80b222ff89bd7c0a))
+- **scripts:** launder coverage arg through component folder allowlist ([d1d8a85](https://github.com/umbraco/Umbraco.UI/commit/d1d8a858760613175597e7dd5243d96fc7902bcb))
+- **scripts:** run vitest without a shell in test-coverage-package ([638be76](https://github.com/umbraco/Umbraco.UI/commit/638be76c7b8104a3acaa05c4745dc1eae9f40a33))
+- **storybook-readme:** clear sonar smells in the readme panel ([a09aa9a](https://github.com/umbraco/Umbraco.UI/commit/a09aa9ad1bb394159fdc36d211acb3cdedaf8ea0))
+- **styles:** move text-rendering out of [@font-face](https://github.com/font-face) to .uui-font ([d1a9c45](https://github.com/umbraco/Umbraco.UI/commit/d1a9c45496a222e3508f69b6e6f1a043adb66b78))
+- Tag in picker search results wrap on multiple lines ([#1423](https://github.com/umbraco/Umbraco.UI/issues/1423)) ([3c8233a](https://github.com/umbraco/Umbraco.UI/commit/3c8233aa769448c28adfca61397ddde88b189c5c))
+- Tag in picker search results wrap on multiple lines ([#1423](https://github.com/umbraco/Umbraco.UI/issues/1423)) ([74dd520](https://github.com/umbraco/Umbraco.UI/commit/74dd52046acfc692055527f8b07f33ded1c811e1))
+- **Textarea:** hover state + adjust padding to align with input ([#1413](https://github.com/umbraco/Umbraco.UI/issues/1413)) ([4719953](https://github.com/umbraco/Umbraco.UI/commit/47199533cc0242d72506827667c38d903068cbdd))
+- **slider:** forward the autocomplete attribute to the native input ([cb0eaf4](https://github.com/umbraco/Umbraco.UI/commit/cb0eaf48691c1f0129c9aa0b3fbe32ddcc35166f))
+
+# [2.0.0](/compare/v1.18.1...v2.0.0) (2026-06-23)
+
+### Bug Fixes
+
+- **uui-table:** wrapper element for proper styling on windows (#1408) 0b93d9e, closes #1408
+
+# [2.0.0-rc.2](/compare/v1.18.0...v2.0.0-rc.2) (2026-06-03)
+
+### Bug Fixes
+
+- **UUITabGroup:** Prevent active tab switching when ctrl clicking on a tab with a href (#1384) 8aa8f0f, closes #1384
+
+### Reverts
+
+- Revert "docs(changelog): de-duplicate 2.0.0-rc.1 entry" c996f3b
+
+# [2.0.0-rc.1](/compare/v2.0.0-rc.0...v2.0.0-rc.1) (2026-05-13)
+
+### Reverts
+
+- "feat(modal): replace showModal with popover API for top-layer flexibility (#1363)" 55c9863, closes #1363
+
+# [2.0.0-rc.0](/compare/v1.17.3...v2.0.0-rc.0) (2026-05-13)
+
+### Bug Fixes
+
+- **build:** replace extglob sideEffects patterns with standard globs e2c79ad
+- **build:** update plop test template for v2 testing stack 5f61fe1
+- **ci:** use lerna --canary for nightly releases to avoid dirty working tree f0c6033
+- **color-slider:** show hue color on slider handle (#1331) 4f1df3d, closes #1331 #1244
+- **responsive-container:** observe host element for resize detection and delay dropdown cloning (#1359) 90cfd93, closes #1359
+
+### Features
+
+- **build:** extract src/components/index.ts barrel for components a116f26
+- **combobox:** refactor to support multi-selection. (#1348) cf2bb61, closes #1348
+- **modal:** replace showModal with popover API for top-layer flexibility (#1363) 31ee3b4, closes #1363
+- **storybook:** add runtime theme switcher (#1330) f075ece, closes #1330
+- UUI V2 Backoffice finetunes for v18 (#1378) 0243194, closes #1378
+
+# [2.0.0-alpha.1](/compare/v2.0.0-alpha.0...v2.0.0-alpha.1) (2026-03-03)
+
+### Bug Fixes
+
+- **theme:** include uui-font and uui-text classes in base theme (#1329) eef9107, closes #1329
+- **theme:** update dark theme colors from CMS d99e548, closes #316dca #eeeeef
+
+### Features
+
+- **theme:** add high-contrast theme (#1328) 1ba62a0, closes #1328
+
+# [2.0.0-alpha.0](/compare/v1.17.0...v2.0.0-alpha.0) (2026-03-03)
+
+- fix(select)!: replace global Option interface with exported UUISelectOption ac2596f
+- feat!: replace --uui-show-focus-outline JS with :focus-visible CSS 2c1bc07
+- feat(base)!: remove element-internals-polyfill (#1281) 6c30deb, closes #1281
+- feat(caret)!: remove deprecated uui-caret component (#1279) 50707b2, closes #1279
+- feat(popover)!: remove deprecated uui-popover component (#1280) 2ad31d8, closes #1280
+- feat(base)!: remove deprecated non-UUI-prefixed class aliases (#1276) 89d95a9, closes #1276
+
+### Bug Fixes
+
+- **a11y:** Add aria-hidden attribute to svg icon when creating a new element (#1326) 09b8125, closes #1326
+- add .js extensions to all relative imports and enforce via ESLint 356c45c
+- add readonly to 3 @state() members incorrectly accepted as false positives (S2933) 0d5a0cc
+- add readonly to never-reassigned class members (S2933) (#1320) 43b76c1, closes #1320
+- add sideEffects field for proper tree-shaking (#1308) 240ddb1, closes #1308
+- adds export of new component 518ebc3
+- **avatar:** use Lit when() directive instead of negated condition 326cdfd
+- **base,icon-registry:** replace unsafe Function type with explicit signatures (#1273) c27b8f7, closes #1273
+- **base:** clear ElementInternals validity without anchor per spec ade70e3
+- **base:** remove @ts-ignore for Popover API e0c833a
+- **breadcrumbs:** use .at(-1) instead of [length - 1] (S7755) f308ff1
+- **button-copy-text:** import registration file in story 690e68f
+- **button:** remove requestSubmit fallback (#1283) a23389d, closes #1283
+- **card:** assert shadow DOM elements exist before clicking in tests 7f50c11
+- **ci:** use project_analyses API for SonarCloud version events 8e2e4d7
+- **ci:** use specific version for SonarCloud new code baseline 8e3af5b
+- **codemod:** address review feedback from Copilot 76d0335
+- **codemod:** address SonarQube code smells 677caa7
+- **codemod:** match font path without trailing slash 13cc828
+- **codemod:** skip files with no UUI imports to prevent formatting noise c79e514
+- Color swatch contrast (#1207) 0712624, closes #1207
+- **color-picker:** correct hsv format output, reset \_color on empty value afaf054
+- **color-picker:** externalize colord dependency (#1309) 1caf034, closes #1309
+- **color-picker:** round s/l to integers; fix HSV saturation in getFormattedValue c0572ae
+- **color-slider,color-picker:** fix pre-existing CSS syntax and reactivity bugs 145c7b3, closes #updateGradients
+- **color-swatch:** restore background style on color div 003163b
+- **color:** add alpha NaN guard, clarify alpha convention in JSDoc 7f7aa72
+- **color:** address SonarQube issues in color utilities (S7773, S6594, S5843, S7735) e51834e
+- **color:** fix slider dead code, fix swatch contrast reactivity, add tests 5ddfd41
+- **color:** normalise hue to [0,360); guard value setter against parse failure 8a4f1f8
+- correct README imports in migrated story files ac343d2
+- **css:** resolve uui-css.css import for test runner b18daec
+- **css:** resolve uui-text.css import for Storybook dc2e62c
+- format color-picker query property to satisfy prettier line length de3f244
+- format combobox-async-example to satisfy prettier line length d4de3c0
+- include src/ patterns in sideEffects for Storybook builds 442671c
+- **popover-container:** replace nested ternary with if/else (S3358) 6a47d48
+- **radio-group:** remove @ts-ignore by widening event listener type f91a7b9, closes #onSelectClick
+- remove dead assignment and use new Array() in UmbracoWordGenerator 8331629
+- remove unnecessary object/array spread in 22 files (S7747) 8234b4b
+- resolve 16 SonarCloud issues across 10 files 132579c
+- resolve 20 SonarCloud issues across 11 files 89635fe
+- resolve 34 SonarCloud issues across 32 files 8958fa5
+- resolve 6 test TODOs across 5 components (#1321) 612284b, closes #1321 #label-button
+- resolve 7 SonarCloud issues on main branch (#1318) 89ccd24, closes #1318
+- resolve remaining S7735 issues and fix file-preview/toast-container bugs (#1323) de7bdb9, closes #1323 #private #private #file #file
+- resolve S7764, S7735, and S3358 SonarCloud issues across 19 files (#1322) 46616ff, closes #1322
+- **responsive-container:** guard against stale ResizeObserver callbacks f94664a, closes #isConnected
+- **storybook:** add default value for CSS custom properties in manifest 7595ef7
+- **storybook:** use color type for CSS custom properties matching color pattern 3c57342
+- **storyhelpers:** guard against undefined CSS custom property values 292a2ae
+- **symbol-file-thumbnail:** fall back to icon when image fails to load 555d029
+- **test:** replace property-based Chai assertions with function calls (#1295) a3aae06, closes #1295 AB#65184
+- **themes:** extract shared foundations into base.css (#1311) 98c1f47, closes #1311
+- **timer:** adjust remaining proportionally when duration changes (#1324) 4847e8e, closes #1324
+- use Number.isNaN, Number.parseFloat, Number.parseInt over globals 798e588
+
+### Features
+
+- `uui-symbol-drag-handle` component (#1118) 73fffad, closes #1118
+- add @umbraco-ui/codemod package for automated v1→v2 migration (AB#65024) a445420, closes AB#65024
+- add jscodeshift codemod for v1→v2 import migration (AB#65024) 1eda56a, closes AB#65024
+- add runtime version detection and duplicate-load warnings (#1302) e84194c, closes #1302
+- add Storybook support for src/ components 8432df1, closes AB#65021
+- **codemod:** rewrite uui-css dist paths and <link> tags 93a89f0
+- **color-picker,color-swatch:** add interactive Storybook stories 96baa05
+- **color:** implement color utilities backed by culori ddda203
+- **css:** introduce themes/ directory with light and dark theme f77c2c5
+- **Form Control:** V2 based on Backoffice version (#1287) c53b9c8, closes #1287 #runValidatorsCallback
+- migrate dialog, dialog-layout, table and add design stories 94a99d7
+- port release/2.0 changes (lit v3, FormControlMixin fix, input tests) 268201e
+- single-package architecture spike (AB#65021) 731b142, closes AB#65021
+- update build tool dependencies to latest major versions (#1275) ae9491b, closes #1275
+- update eslint to v10 (#1278) bdb1292, closes #1278
+- Update general styling attributes for UI Library 2.0 (#1237) 9b5e28e, closes #1237
+- update lit to v3 c0a62a9
+
+### Performance Improvements
+
+- hoist PostCSS config resolution in processLitCSSPlugin 09feed2
+
+### BREAKING CHANGES
+
+- The global `Option` interface is removed. Consumers must
+  import `UUISelectOption` from the select component instead.
+
+Co-Authored-By: Claude Opus 4.6 <noreply@anthropic.com>
+
+- The --uui-show-focus-outline CSS custom property is
+  no longer used. Consumers who relied on it to control focus outline
+  visibility should use :focus-visible in their styles instead.
+
+Co-Authored-By: Claude Opus 4.6 <noreply@anthropic.com>
+
+- The element-internals-polyfill is no longer
+  bundled or guarded for. Consumers targeting browsers without
+  native ElementInternals support must provide their own polyfill.
+
+Co-authored-by: Claude Opus 4.6 <noreply@anthropic.com>
+
+- The @umbraco-ui/uui-caret package and <uui-caret>
+  element have been removed. Use <uui-symbol-expand> for expansion
+  toggles or <uui-symbol-sort> for sort indicators instead.
+
+Co-authored-by: Claude Opus 4.6 <noreply@anthropic.com>
+
+- The @umbraco-ui/uui-popover package, <uui-popover>
+  element, and UUIPopoverEvent have been removed. Use
+  <uui-popover-container> with the native Popover API instead.
+
+Co-authored-by: Claude Opus 4.6 <noreply@anthropic.com>
+
+- All mixin interfaces, internal class names, and utility
+  classes now use the UUI prefix consistently. The deprecated aliases for
+  the old names have been removed:
+
+* ActiveMixinInterface → UUIActiveMixinInterface
+* LabelMixinInterface → UUILabelMixinInterface
+* PopoverTargetMixinInterface → UUIPopoverTargetMixinInterface
+* SelectableMixinInterface → UUISelectableMixinInterface
+* SelectOnlyMixinInterface → UUISelectOnlyMixinInterface
+* Timer → UUITimer
+* ModalExampleElement → UUIModalExampleElement
+
+Co-authored-by: Claude Opus 4.6 <noreply@anthropic.com>
+
+- All mixin interfaces, internal class names, and utility
+  classes now use the UUI prefix consistently. The deprecated aliases for
+  the old names have been removed:
+
+* ActiveMixinInterface → UUIActiveMixinInterface
+* LabelMixinInterface → UUILabelMixinInterface
+* PopoverTargetMixinInterface → UUIPopoverTargetMixinInterface
+* SelectableMixinInterface → UUISelectableMixinInterface
+* SelectOnlyMixinInterface → UUISelectOnlyMixinInterface
+* Timer → UUITimer
+* ModalExampleElement → UUIModalExampleElement
+
+Co-Authored-By: Claude Opus 4.6 <noreply@anthropic.com>
+
+- feat: update eslint to v10
+
+Update ESLint ecosystem to v10 with compatible plugin versions:
+
+- eslint: 9.39.2 -> 10.0.0
+- @eslint/js: 9.39.2 -> 10.0.1
+- @eslint/compat: 2.0.1 -> 2.0.2
+- globals: 16.4.0 -> 17.3.0
+- typescript-eslint: 8.53.1 -> 8.55.0
+- eslint-plugin-lit: 2.1.1 -> 2.2.1
+- eslint-plugin-wc: 3.0.2 -> 3.1.0
+
+Fix no-useless-assignment error in storyhelpers/render-slots.ts
+introduced by eslint:recommended expansion in v10.
+
+No config changes needed — flat config works as-is.
+
+Co-Authored-By: Claude Opus 4.6 <noreply@anthropic.com>
+
+- test(card-block-type): skip flaky Webkit CI test suite
+
+The fixture() call times out on Webkit in CI due to slow nested
+element rendering. Tests pass on Chromium and Firefox.
+
+Co-Authored-By: Claude Opus 4.6 <noreply@anthropic.com>
+
+# [1.18.1](/compare/v1.18.0...v1.18.1) (2026-06-23)
+
+### Bug Fixes
+
+- **UUITabGroup:** Prevent active tab switching when ctrl clicking on a tab with a href for v1 (#1404) 6de84e0, closes #1404
+
+# [1.18.0](/compare/v1.17.3...v1.18.0) (2026-06-02)
+
+### Bug Fixes
+
+- follow trigger when slotted into shadow-root scroll containers (#1398) 555ad10, closes #1398
+- forward clicks from collapsed hidden tabs to originals and reflect href on clones (#1397) 422ab56, closes #1397
+
+### Features
+
+- **breadcrumbs:** make breadcrumb items without href interactive (#1379) c0530ce, closes #1379
+- **popover-container:** expose available height as CSS custom property ce35d94
+
+# [1.17.3](/compare/v1.17.2...v1.17.3) (2026-05-07)
+
+### Bug Fixes
+
+- space key no longer triggers selection or opens dropdown (#1372) 471268f, closes #1372
+
+# [1.17.2](/compare/v1.17.1...v1.17.2) (2026-03-09)
+
+### Bug Fixes
+
+- **uui-file-dropzone:** fix multi-folder drop losing all but first folder (#1339) d15cac0, closes #1339
+
+# [1.17.1](https://github.com/umbraco/Umbraco/compare/v1.17.0...v1.17.1) (2026-03-06)
+
+### Bug Fixes
+
+- adds storybook 10 typings and fixes import of readme plugin ([a1add75](https://github.com/umbraco/Umbraco/commit/a1add75251387c119cba871fef556bfca16348c8))
+- **card:** assert shadow DOM elements exist before clicking in tests ([91fc639](https://github.com/umbraco/Umbraco/commit/91fc639d4428bb74635402df964854b9a416b3a1))
+- **checkbox:** suppress label warning when aria-label or aria-labelledby is set ([#1333](https://github.com/umbraco/Umbraco/issues/1333)) ([2e54176](https://github.com/umbraco/Umbraco/commit/2e54176a049d3124b69a18721b24089182bf636a)), closes [#1332](https://github.com/umbraco/Umbraco/issues/1332) [#input](https://github.com/umbraco/Umbraco/issues/input) [#input](https://github.com/umbraco/Umbraco/issues/input)
+- **ci:** trigger dependency-track workflow on version tags instead of branches ([8a4b8af](https://github.com/umbraco/Umbraco/commit/8a4b8afd1a58ebf2e7f01a63203ee24d0cccb2a5))
+- fixes typings for storybook ([f092f9b](https://github.com/umbraco/Umbraco/commit/f092f9b279584f5cedf63b2c1de11b81840642c9))
+- **responsive-container:** guard against stale ResizeObserver callbacks ([0c9a8f3](https://github.com/umbraco/Umbraco/commit/0c9a8f3b5542a88dc0c612cef19e4d249ea45251)), closes [#isConnected](https://github.com/umbraco/Umbraco/issues/isConnected)
+- **uui-base:** deprecates any class without `UUI`-prefix ([#1272](https://github.com/umbraco/Umbraco/issues/1272)) ([5ed4048](https://github.com/umbraco/Umbraco/commit/5ed40481d9e58afdfa92ed96ac7cb90f4d466ae6))
+
+# [1.17.0](https://github.com/umbraco/Umbraco/compare/v1.17.0-rc.5...v1.17.0) (2026-02-16)
+
+**Note:** Version bump only for package uui-monorepo
+
+# [1.17.0-rc.5](https://github.com/umbraco/Umbraco/compare/v1.17.0-rc.4...v1.17.0-rc.5) (2026-01-29)
+
+### Bug Fixes
+
+- Fix radiobutton keyboard accessibility ([#1263](https://github.com/umbraco/Umbraco/issues/1263)) ([1c2424c](https://github.com/umbraco/Umbraco/commit/1c2424c51a0178bf725c02247e7f8c536fd97861))
+- **uui-avatar:** Fix initials in avatar when name contains parentheses or emojis ([#1259](https://github.com/umbraco/Umbraco/issues/1259)) ([49bd73e](https://github.com/umbraco/Umbraco/commit/49bd73ecdf4d66fda84d2b33b656d441ede3fbdf))
+- **uui-combobox:** Fix keyboard selection in async combobox and add initial story data ([#1261](https://github.com/umbraco/Umbraco/issues/1261)) ([168d87d](https://github.com/umbraco/Umbraco/commit/168d87db4e9cc326a556b1e3d8550964bc9a8084))
+- **uui-input:** add text overflow ([#1256](https://github.com/umbraco/Umbraco/issues/1256)) ([280ce45](https://github.com/umbraco/Umbraco/commit/280ce450c6c76be8dd8ff3472112f3e3a59aad3b))
+- **uui-textarea:** auto-height not recalculating on programmatic value changes ([#1262](https://github.com/umbraco/Umbraco/issues/1262)) ([6f15e5c](https://github.com/umbraco/Umbraco/commit/6f15e5c3d10624e7bda166fb997b8ed5ab2b053b))
+
+### Features
+
+- Add file rejection events and reduce cognitive complexity ([#1258](https://github.com/umbraco/Umbraco/issues/1258)) ([74e74fc](https://github.com/umbraco/Umbraco/commit/74e74fc4b1e393c5bbf70c8b6aa6a73e69d5e3b1))
+
+# [1.17.0-rc.4](https://github.com/umbraco/Umbraco/compare/v1.17.0-rc.3...v1.17.0-rc.4) (2026-01-27)
+
+**Note:** Version bump only for package uui-monorepo
+
+# [1.17.0-rc.3](https://github.com/umbraco/Umbraco/compare/v1.17.0-rc.2...v1.17.0-rc.3) (2026-01-27)
+
+**Note:** Version bump only for package uui-monorepo
+
+# [1.17.0-rc.2](https://github.com/umbraco/Umbraco/compare/v1.17.0-rc.1...v1.17.0-rc.2) (2026-01-27)
+
+**Note:** Version bump only for package uui-monorepo
+
+# [1.17.0-rc.1](https://github.com/umbraco/Umbraco/compare/v1.17.0-rc.0...v1.17.0-rc.1) (2026-01-26)
+
+**Note:** Version bump only for package uui-monorepo
+
+# [1.17.0-rc.0](https://github.com/umbraco/Umbraco/compare/v1.16.0...v1.17.0-rc.0) (2026-01-26)
+
+### Bug Fixes
+
+- Hide value label for opacity slider as well in color picker ([#1212](https://github.com/umbraco/Umbraco/issues/1212)) ([0d855e6](https://github.com/umbraco/Umbraco/commit/0d855e6203e9ea01c3b231ef55c37fcbddaf24c8))
+
+# [1.16.0](https://github.com/umbraco/Umbraco/compare/v1.16.0-rc.0...v1.16.0) (2025-10-17)
+
+**Note:** Version bump only for package uui-monorepo
+
+# [1.16.0-rc.0](https://github.com/umbraco/Umbraco/compare/v1.15.0...v1.16.0-rc.0) (2025-10-07)
+
+### Bug Fixes
+
+- Adjust indent to compensate border ([#1185](https://github.com/umbraco/Umbraco/issues/1185)) ([6a1f27e](https://github.com/umbraco/Umbraco/commit/6a1f27e450e4e09055f886de8534a6ef52f70238))
+- makes the beforetoggle event listener passive and move to constructor ([f817422](https://github.com/umbraco/Umbraco/commit/f8174229b808a464d4917579fecfe2af748eed20))
+- only exclude static parents if the previous element was no static (recalculate every time) ([4d46b8d](https://github.com/umbraco/Umbraco/commit/4d46b8d53a6b1149298b3040f561316f17f43000))
+- only get scroll parents on open actions ([97f895d](https://github.com/umbraco/Umbraco/commit/97f895dfb14854cf8ea0242894c8075c074d44ba))
+- reset scroll parents every time the method is called ([a20d69b](https://github.com/umbraco/Umbraco/commit/a20d69b3ece20717a7ef0e38a90a115e7cebbc6b))
+- wanted margin on uui-ref items slot ([#1175](https://github.com/umbraco/Umbraco/issues/1175)) ([6718d47](https://github.com/umbraco/Umbraco/commit/6718d47c8eb1235fee8d403cc1db71e05bc0a101))
+
+### Features
+
+- **uui-combobox:** Add open functionality with space bar ([#1170](https://github.com/umbraco/Umbraco/issues/1170)) ([db5207c](https://github.com/umbraco/Umbraco/commit/db5207cc72b639a8cce04515446b0c122afbeb1f))
+
+### Reverts
+
+- Revert "chore: runs eslint --fix and adjusts tests based on new typings" ([33a6d62](https://github.com/umbraco/Umbraco/commit/33a6d62f834a5a40a38fff00bd2ac5b0f2ec0c11))
+
+# [1.15.0](https://github.com/umbraco/Umbraco/compare/v1.15.0-rc.0...v1.15.0) (2025-08-25)
+
+**Note:** Version bump only for package uui-monorepo
+
+# [1.15.0-rc.0](https://github.com/umbraco/Umbraco/compare/v1.14.2...v1.15.0-rc.0) (2025-08-06)
+
+### Bug Fixes
+
+- **uui-color-picker:** sets preview color of empty value to transparent ([8aab968](https://github.com/umbraco/Umbraco/commit/8aab968bf33a91d6e6d0c8d325bd32f7137aaebf))
+- **uui-color-slider:** sets `max = 100` for `lightness` type ([d7aeb38](https://github.com/umbraco/Umbraco/commit/d7aeb38fef4c9eeed994b4381e4465393ede0c1d))
+- **uui-color-slider:** sets `max = 100` for `saturation` type ([66a0952](https://github.com/umbraco/Umbraco/commit/66a09523644bb93cb570c77d00ab1388b6a58e52))
+- **uui-color-slider:** sets `max = 360` for `hue` type ([b0acef4](https://github.com/umbraco/Umbraco/commit/b0acef420c7fc36ff8b6c0f9e587176440dc3de1))
+- **uui-combobox:** Change display to "inline-flex" ([b3320e3](https://github.com/umbraco/Umbraco/commit/b3320e35ba76ec55327d801eb846ad4f764a0858))
+
+### Features
+
+- Adjust color slider with min and max ([#1159](https://github.com/umbraco/Umbraco/issues/1159)) ([aa15fb6](https://github.com/umbraco/Umbraco/commit/aa15fb691051b695a5b93b1b95c92e12914f4285))
+- **uui-card:** Adds checkbox for selection ([#1138](https://github.com/umbraco/Umbraco/issues/1138)) ([d12a9e1](https://github.com/umbraco/Umbraco/commit/d12a9e1d256d2c8ac4922df68f21ccda539911c9))
+- **uui-color-slider:** adds `hideValueLabel` option ([da372bb](https://github.com/umbraco/Umbraco/commit/da372bbe82bd032a0445fcdd13c6bc8047e524bb))
+
+## [1.14.2](https://github.com/umbraco/Umbraco/compare/v1.14.1...v1.14.2) (2025-07-03)
+
+**Note:** Version bump only for package uui-monorepo
+
 ## [1.14.1](https://github.com/umbraco/Umbraco.UI/compare/v1.14.0...v1.14.1) (2025-06-30)
 
 ### Bug Fixes

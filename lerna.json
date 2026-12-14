@@ -1,18 +1,14 @@
 {
   "$schema": "node_modules/@lerna-lite/cli/schemas/lerna-schema.json",
-  "packages": ["packages/*"],
-  "version": "1.14.1",
+  "packages": ["."],
+  "version": "2.2.1",
   "preid": "rc",
+  "preDistTag": "prerelease",
   "exact": true,
-  "noPush": true,
+  "push": false,
   "npmClient": "npm",
-  "useWorkspaces": true,
   "includeMergedTags": true,
   "conventionalCommits": true,
-  "command": {
-    "publish": {
-      "verifyAccess": false
-    }
-  },
+  "forcePublish": true,
   "ignoreChanges": ["**/*.story.ts", "**/*.test.ts", "**/CHANGELOG.md"]
 }
