@@ -293,15 +293,12 @@ export class UUISliderElement extends UUIFormControlWithBasicsMixin(
   }
 
   renderTrackSteps() {
+    // A template per step, even an empty one, leaves nodes in the DOM.
+    if (this._stepWidth < STEP_MIN_WIDTH) return svg``;
     return svg`
-  ${this._steps.map(el => {
-    if (this._stepWidth >= STEP_MIN_WIDTH) {
-      const x = Math.round(
-        TRACK_PADDING + this._stepWidth * this._steps.indexOf(el),
-      );
-      return svg`<circle class="track-step" cx="${x}" cy="50%" r="4.5" />`;
-    }
-    return svg``;
+  ${this._steps.map((_, index) => {
+    const x = Math.round(TRACK_PADDING + this._stepWidth * index);
+    return svg`<circle class="track-step" cx="${x}" cy="50%" r="4.5" />`;
   })}
 `;
   }

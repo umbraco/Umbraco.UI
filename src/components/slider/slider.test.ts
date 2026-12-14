@@ -138,6 +138,18 @@ describe('UuiSlider', () => {
         );
         expect(stepValues()).toEqual(['0', '21']);
       });
+
+      it('adds no track markup for steps that are too dense to draw', async () => {
+        const trackNodes = () =>
+          element.shadowRoot!.querySelector('#track svg')!.childNodes.length;
+        element.max = 100;
+        await element.updateComplete;
+        expect(element.shadowRoot!.querySelector('.track-step')).toBeNull();
+        const nodesFor101Steps = trackNodes();
+        element.step = 0.01;
+        await element.updateComplete;
+        expect(trackNodes()).toBe(nodesFor101Steps);
+      });
     });
 
     it('shows the value without hovering', () => {
