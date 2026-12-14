@@ -1,6 +1,7 @@
 import './modal.js';
 import { html } from 'lit';
 import { render } from 'vitest-browser-lit';
+import { userEvent } from 'vitest/browser';
 
 import { axeRun } from '../../internal/test/a11y.js';
 import { oneEvent } from '../../internal/test/index.js';
@@ -55,6 +56,60 @@ describe('UUIModalDialogElement', () => {
 
   it('passes the a11y audit', async () => {
     expect(await axeRun(element)).toHaveNoViolations();
+  });
+
+  describe('closable', () => {
+    let dialog: HTMLDialogElement;
+
+    beforeEach(() => {
+      dialog = element.shadowRoot!.querySelector('dialog')!;
+    });
+
+    it('is closable by default', () => {
+      expect(element.closable).toBe(true);
+    });
+
+    it('closes on Escape', async () => {
+      const listener = oneEvent(element, UUIModalCloseEndEvent);
+      await userEvent.keyboard('{Escape}');
+      await listener;
+
+      expect(element.isOpen).toBe(false);
+      expect(dialog.open).toBe(false);
+    });
+
+    it('stays open on repeated Escape when not closable', async () => {
+      element.closable = false;
+
+      await userEvent.keyboard('{Escape}');
+      await userEvent.keyboard('{Escape}');
+
+      expect(element.isOpen).toBe(true);
+      expect(dialog.open).toBe(true);
+    });
+
+    it('closes on Escape again once closable is restored', async () => {
+      element.closable = false;
+      await userEvent.keyboard('{Escape}');
+      element.closable = true;
+
+      const listener = oneEvent(element, UUIModalCloseEndEvent);
+      await userEvent.keyboard('{Escape}');
+      await listener;
+
+      expect(dialog.open).toBe(false);
+    });
+
+    it('closes programmatically when not closable', async () => {
+      element.closable = false;
+
+      const listener = oneEvent(element, UUIModalCloseEndEvent);
+      element.close();
+      await listener;
+
+      expect(element.isOpen).toBe(false);
+      expect(dialog.open).toBe(false);
+    });
   });
 });
 

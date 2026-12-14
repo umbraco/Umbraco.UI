@@ -21,6 +21,15 @@ export class UUIModalElement extends LitElement {
   @property({ type: Number, reflect: true, attribute: 'unique-index' })
   uniqueIndex = 0;
 
+  /**
+   * Whether the user can dismiss the modal with a close request, such as pressing Escape.
+   * `close()` and `forceClose()` close the modal either way.
+   * @attr
+   * @default true
+   */
+  @property({ type: Boolean })
+  closable = true;
+
   private _transitionDuration = 250;
 
   @property({ type: Number, attribute: 'transition-duration' })
@@ -80,8 +89,22 @@ export class UUIModalElement extends LitElement {
   protected _openModal() {
     this.isOpen = true;
     this._dialogElement?.showModal();
-    this._dialogElement?.addEventListener('cancel', this.close);
+    this._dialogElement?.addEventListener('cancel', this.#onCancel);
+    this._dialogElement?.addEventListener('keydown', this.#onKeyDown);
   }
+
+  #onCancel = (event: Event) => {
+    if (this.closable) {
+      this.close(event);
+    } else {
+      event.preventDefault();
+    }
+  };
+
+  // A repeated Escape with no user activation in between closes the dialog even when `cancel` is prevented, so stop the close request at its source.
+  #onKeyDown = (event: KeyboardEvent) => {
+    if (!this.closable && event.key === 'Escape') event.preventDefault();
+  };
 
   public forceClose() {
     this.isClosing = true;
