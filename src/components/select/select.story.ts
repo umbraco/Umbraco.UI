@@ -79,7 +79,7 @@ export const Preselected: Story = {
         format: false,
         language: 'jsx',
         code: `
-<uui-select placeholder="Select an option"></uui-select>
+<uui-select placeholder="Select an option" value="purple"></uui-select>
 
 //this is an example of array you need to pass to the select component to print the options
 const options: Array<UUISelectOption> = [
