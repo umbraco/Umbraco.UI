@@ -20,6 +20,8 @@ const meta: Meta = {
     '--uui-toggle-background-color-hover': { control: { type: 'color' } },
     '--uui-toggle-border-color-focus': { control: { type: 'color' } },
     '--uui-toggle-background-color-focus': { control: { type: 'color' } },
+    '--uui-toggle-background-color-readonly': { control: { type: 'color' } },
+    '--uui-toggle-border-color-readonly': { control: { type: 'color' } },
   },
   render: args =>
     html`<uui-toggle ${spread(args)}>${renderSlots(args)}</uui-toggle>`,
