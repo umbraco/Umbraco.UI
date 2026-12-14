@@ -333,11 +333,16 @@ describe('UuiButton', () => {
 
   describe('hover', () => {
     const transparent = 'rgba(0, 0, 0, 0)';
+    const surfaceEmphasis = 'rgb(1, 2, 3)';
     const background = () =>
       getComputedStyle(element.shadowRoot!.querySelector('#button')!)
         .backgroundColor;
 
     beforeEach(async () => {
+      element.style.setProperty(
+        '--uui-color-surface-emphasis',
+        surfaceEmphasis,
+      );
       await userEvent.unhover(element);
     });
 
@@ -345,10 +350,10 @@ describe('UuiButton', () => {
       await userEvent.unhover(element);
     });
 
-    it('gives the default look a background when hovered', async () => {
+    it('gives the default look the surface emphasis background when hovered', async () => {
       expect(background()).toBe(transparent);
       await userEvent.hover(element);
-      await expect.poll(background).not.toBe(transparent);
+      await expect.poll(background).toBe(surfaceEmphasis);
     });
 
     it('lets --uui-button-background-color-hover replace the hover background', async () => {
