@@ -54,6 +54,17 @@ export class UUIModalElement extends LitElement {
     }
   }
 
+  protected updated(
+    _changedProperties: Map<string | number | symbol, unknown>,
+  ): void {
+    super.updated(_changedProperties);
+
+    // `closedby` disables only this dialog's close requests, so Escape still reaches popovers stacked above it.
+    if (_changedProperties.has('closable') && this._dialogElement) {
+      this._dialogElement.closedBy = this.closable ? 'auto' : 'none';
+    }
+  }
+
   public open = (event?: Event) => {
     event?.preventDefault();
     event?.stopImmediatePropagation();
@@ -90,20 +101,15 @@ export class UUIModalElement extends LitElement {
     this.isOpen = true;
     this._dialogElement?.showModal();
     this._dialogElement?.addEventListener('cancel', this.#onCancel);
-    this._dialogElement?.addEventListener('keydown', this.#onKeyDown);
   }
 
+  // Browsers without `closedby` still fire `cancel` on Escape.
   readonly #onCancel = (event: Event) => {
     if (this.closable) {
       this.close(event);
     } else {
       event.preventDefault();
     }
-  };
-
-  // A repeated Escape with no user activation in between closes the dialog even when `cancel` is prevented, so stop the close request at its source.
-  readonly #onKeyDown = (event: KeyboardEvent) => {
-    if (!this.closable && event.key === 'Escape') event.preventDefault();
   };
 
   public forceClose() {
