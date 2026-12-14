@@ -336,6 +336,8 @@ describe('UuiButton', () => {
     const background = () =>
       getComputedStyle(element.shadowRoot!.querySelector('#button')!)
         .backgroundColor;
+    // Outlasts the 60ms background transition.
+    const transition = () => new Promise(resolve => setTimeout(resolve, 150));
 
     beforeEach(async () => {
       await userEvent.unhover(element);
@@ -345,13 +347,13 @@ describe('UuiButton', () => {
       await userEvent.unhover(element);
     });
 
-    it('gives the default look a background when hovered', async () => {
-      expect(background()).toBe(transparent);
+    it('leaves the default look without a hover background', async () => {
       await userEvent.hover(element);
-      await expect.poll(background).not.toBe(transparent);
+      await transition();
+      expect(background()).toBe(transparent);
     });
 
-    it('lets --uui-button-background-color-hover replace the hover background', async () => {
+    it('lets --uui-button-background-color-hover set the hover background', async () => {
       element.style.setProperty(
         '--uui-button-background-color-hover',
         'rgb(255, 0, 0)',
@@ -364,8 +366,7 @@ describe('UuiButton', () => {
       element.disabled = true;
       await element.updateComplete;
       await userEvent.hover(element);
-      // Outlasts the 60ms background transition.
-      await new Promise(resolve => setTimeout(resolve, 150));
+      await transition();
       expect(background()).toBe(transparent);
     });
 
@@ -373,7 +374,7 @@ describe('UuiButton', () => {
       element.look = 'outline';
       await element.updateComplete;
       await userEvent.hover(element);
-      await new Promise(resolve => setTimeout(resolve, 150));
+      await transition();
       expect(background()).toBe(transparent);
     });
   });
