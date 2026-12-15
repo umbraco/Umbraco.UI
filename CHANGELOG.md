@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [2.3.1](https://github.com/umbraco/Umbraco.UI/compare/v2.3.0...v2.3.1) (2026-12-15)
+
+### Reverts
+
+- "fix(button): show a hover background on the default look ([#1589](https://github.com/umbraco/Umbraco.UI/issues/1589))" ([#1594](https://github.com/umbraco/Umbraco.UI/issues/1594)) ([407575f](https://github.com/umbraco/Umbraco.UI/commit/407575f67fc563875d1bdaaa6a723ab47cbc3f1c))
+
 # [2.3.0](https://github.com/umbraco/Umbraco.UI/compare/v2.2.1...v2.3.0) (2026-12-14)
 
 ### Bug Fixes
