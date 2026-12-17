@@ -107,7 +107,7 @@
     "axe-core": "^4.12.1",
     "chromatic": "^18.1.0",
     "eslint": "^10.6.0",
-    "eslint-config-prettier": "10.1.8",
+    "eslint-config-prettier": "10.2.0",
     "eslint-plugin-import": "^2.32.0",
     "eslint-plugin-lit": "^2.3.1",
     "eslint-plugin-local-rules": "3.0.2",
