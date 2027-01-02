@@ -469,7 +469,9 @@ export class UUIButtonElement extends UUIFormControlWithBasicsMixin(
         --color-emphasis: var(--uui-color-invalid-emphasis);
         --color-contrast: var(--uui-color-invalid-contrast);
       }
-      :host([disabled]) #button {
+      :host([disabled]) #button,
+      /* Matches the specificity of the primary default color above */
+      :host([look='primary'][disabled]) #button {
         --color: var(--uui-color-disabled);
         --color-standalone: var(--uui-color-disabled-contrast);
         --color-emphasis: var(--uui-color-disabled);

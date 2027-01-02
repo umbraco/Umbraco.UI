@@ -331,6 +331,30 @@ describe('UuiButton', () => {
     });
   });
 
+  describe('disabled primary look', () => {
+    for (const color of ['', ...UUIInterfaceColorValues]) {
+      it(`uses the disabled colors when color is "${color}"`, async () => {
+        const screen = render(html`
+          <uui-button
+            label="Button"
+            look="primary"
+            color=${color}
+            style="--uui-color-disabled: rgb(1, 2, 3); --uui-color-disabled-contrast: rgb(4, 5, 6)"
+            disabled></uui-button>
+        `);
+        const button = screen.container.querySelector('uui-button')!;
+        await button.updateComplete;
+
+        const style = getComputedStyle(
+          button.shadowRoot!.querySelector('#button')!,
+        );
+        expect(style.backgroundColor).toBe('rgb(1, 2, 3)');
+        expect(style.borderColor).toBe('rgb(1, 2, 3)');
+        expect(style.color).toBe('rgb(4, 5, 6)');
+      });
+    }
+  });
+
   describe('hover', () => {
     const transparent = 'rgba(0, 0, 0, 0)';
     const background = () =>
