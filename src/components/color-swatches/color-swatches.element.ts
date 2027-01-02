@@ -84,6 +84,22 @@ export class UUIColorSwatchesElement extends LabelMixin('label', LitElement) {
     ) {
       this._selectSwatchByValue();
     }
+    if (_changedProperties.has('disabled')) {
+      this._syncSwatches('disabled');
+    }
+    if (_changedProperties.has('readonly')) {
+      this._syncSwatches('readonly');
+    }
+  }
+
+  private _syncSwatches(state: 'disabled' | 'readonly') {
+    this._swatches.forEach(swatch => {
+      swatch.toggleAttribute(state, !!this[state]);
+      // A swatch stops being selectable when it gets disabled or readonly, but doesn't restore it by itself.
+      if (!this.disabled && !this.readonly) {
+        swatch.setAttribute('selectable', 'selectable');
+      }
+    });
   }
 
   private _handleSlotChange() {
